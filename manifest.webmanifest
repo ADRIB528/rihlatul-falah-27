@@ -1,0 +1,13 @@
+{
+  "name": "Rihlatul Falah 27",
+  "short_name": "Rihlatul Falah",
+  "description": "Mission 80 — study, prayer and discipline tracker for 2027.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3fb",
+  "theme_color": "#34226f",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
