@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RF27 পরীক্ষা</title>
+<title>Rihlatul Falah 27</title>
 <style>
 body{margin:0;font-family:system-ui,sans-serif;background:#f5f3fb;color:#211b45;padding:16px}
 main{max-width:480px;margin:auto}
@@ -18,39 +18,39 @@ small{color:#6d6890}
 </head>
 <body>
 <main>
-<h2>RF27 (পরীক্ষা)</h2>
+<h2>Rihlatul Falah 27</h2>
 <p id="msg"></p>
 
 <section class="card" id="auth" hidden>
-  <button id="google">Google দিয়ে ঢুকো</button>
-  <p><small>অথবা ইমেইল দিয়ে</small></p>
+  <button id="google">Continue with Google</button>
+  <p><small>or use email</small></p>
   <input id="email" type="email" placeholder="Email" autocomplete="email">
-  <input id="pass" type="password" placeholder="Password (কমপক্ষে ৬ অক্ষর)">
-  <button id="login">Login</button>
-  <button id="signup" class="alt">নতুন রেজিস্ট্রেশন</button>
-  <button id="reset" class="alt">পাসওয়ার্ড ভুলে গেছি</button>
+  <input id="pass" type="password" placeholder="Password (at least 6 characters)">
+  <button id="login">Log in</button>
+  <button id="signup" class="alt">Create account</button>
+  <button id="reset" class="alt">Forgot password?</button>
 </section>
 
 <section class="card" id="verify" hidden>
-  <p>তোমার ইমেইলে একটা লিংক গেছে (Spam-ও দেখো)। লিংকে চাপ দিয়ে এখানে ফিরে আসো।</p>
-  <button id="verified">Verify করেছি</button>
-  <button id="resend" class="alt">আবার লিংক পাঠাও</button>
+  <p>We sent a verification link to your email (check Spam too). Open it, then come back here.</p>
+  <button id="verified">I have verified</button>
+  <button id="resend" class="alt">Resend link</button>
 </section>
 
 <section class="card" id="profile" hidden>
-  <input id="name" placeholder="নাম" maxlength="60">
-  <input id="college" placeholder="কলেজ" maxlength="100">
-  <input id="phone" type="tel" placeholder="ফোন (না দিলেও চলবে)" maxlength="20">
-  <p><small>অ্যাডমিন দেখতে পাবে: নাম, কলেজ, ফোন, ইমেইল, রেজিস্ট্রেশনের সময়, শেষ কবে এসেছ এবং কতক্ষণ অ্যাপ খোলা ছিল।</small></p>
-  <button id="send">রাজি আছি, আবেদন পাঠাও</button>
+  <input id="name" placeholder="Full name" maxlength="60">
+  <input id="college" placeholder="College" maxlength="100">
+  <input id="phone" type="tel" placeholder="Phone (optional)" maxlength="20">
+  <p><small>The admin can see your name, college, phone, email, registration time, last visit and how long the app was open.</small></p>
+  <button id="send">I agree, send request</button>
 </section>
 
-<section class="card" id="wait" hidden><p id="waitText"></p><button id="check">আবার দেখো</button></section>
+<section class="card" id="wait" hidden><p id="waitText"></p><button id="check">Check again</button></section>
 
 <section id="user" hidden>
-  <div class="card"><b>✅ তুমি অ্যাপ্রুভড</b><p id="hello"></p></div>
+  <div class="card"><b>✅ Access approved</b><p id="hello"></p></div>
   <div class="card">
-    <small>অ্যাডমিন</small>
+    <small>ADMIN</small>
     <h3>Tamimul Islam Adrib</h3>
     <p>Bhola Govt College</p>
     <p>I'm a curious, independent-minded person with a slightly chaotic personality. I enjoy exploring new ideas, thinking differently and doing things in my own way.</p>
@@ -59,7 +59,7 @@ small{color:#6d6890}
 </section>
 
 <section id="admin" hidden>
-  <div class="card"><b>অ্যাডমিন প্যানেল</b><p id="count"></p><button id="refresh" class="alt">Refresh</button></div>
+  <div class="card"><b>Admin Panel</b><p id="count"></p><button id="refresh" class="alt">Refresh</button></div>
   <div id="list"></div>
 </section>
 
@@ -82,17 +82,17 @@ function show(id){
   for(const s of ['auth','verify','profile','wait','user','admin'])$(s).hidden=s!==id;
   $('logout').hidden=!auth.currentUser;
 }
-const run=fn=>async()=>{say('');try{await fn()}catch(e){say('সমস্যা: '+(e.code||e.message))}};
+const run=fn=>async()=>{say('');try{await fn()}catch(e){say('Error: '+(e.code||e.message))}};
 const when=t=>t?t.toDate().toLocaleString('en-GB',{timeZone:'Asia/Dhaka'}):'-';
-const dur=s=>Math.floor(s/3600)+' ঘণ্টা '+Math.floor(s/60)%60+' মিনিট';
+const dur=s=>Math.floor(s/3600)+'h '+Math.floor(s/60)%60+'m';
 
 async function loadList(){
   const snap=await D.getDocs(D.collection(db,'users'));
   $('list').textContent='';
-  $('count').textContent='মোট ইউজার: '+snap.size;
+  $('count').textContent='Total users: '+snap.size;
   snap.forEach(d=>{
     const u=d.data(),card=document.createElement('div');card.className='card';
-    for(const line of [u.name,u.college,u.email,u.phone,'অবস্থা: '+u.status,'রেজিস্ট্রেশন: '+when(u.createdAt),'শেষ এসেছে: '+when(u.lastSeen),'ব্যবহার: '+dur(u.seconds||0)]){
+    for(const line of [u.name,u.college,u.email,u.phone,'Status: '+u.status,'Registered: '+when(u.createdAt),'Last seen: '+when(u.lastSeen),'Time used: '+dur(u.seconds||0)]){
       const p=document.createElement('div');p.textContent=line;card.append(p);
     }
     for(const [label,status] of [['Approve','approved'],['Block','blocked']]){
@@ -115,10 +115,10 @@ async function route(){
   if(!snap.exists())return show('profile');
   const u=snap.data();
   if(u.status!=='approved'){
-    $('waitText').textContent=u.status==='blocked'?'তোমার অ্যাকাউন্ট ব্লক করা আছে।':'আবেদন পাঠানো হয়েছে। অ্যাডমিনের অ্যাপ্রুভালের অপেক্ষা করো।';
+    $('waitText').textContent=u.status==='blocked'?'Your account has been blocked.':'Request sent. Please wait for admin approval.';
     return show('wait');
   }
-  $('hello').textContent='স্বাগতম, '+u.name;
+  $('hello').textContent='Welcome, '+u.name;
   show('user');
   const ping=add=>D.updateDoc(ref,{lastSeen:D.serverTimestamp(),seconds:D.increment(add)}).catch(()=>{});
   ping(0);
@@ -128,11 +128,11 @@ async function route(){
 $('google').onclick=run(()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()));
 $('login').onclick=run(()=>A.signInWithEmailAndPassword(auth,$('email').value.trim(),$('pass').value));
 $('signup').onclick=run(async()=>{const c=await A.createUserWithEmailAndPassword(auth,$('email').value.trim(),$('pass').value);await A.sendEmailVerification(c.user)});
-$('reset').onclick=run(async()=>{await A.sendPasswordResetEmail(auth,$('email').value.trim());say('ইমেইল দেখো।')});
-$('resend').onclick=run(async()=>{await A.sendEmailVerification(auth.currentUser);say('লিংক পাঠানো হয়েছে।')});
-$('verified').onclick=run(async()=>{await A.reload(auth.currentUser);await auth.currentUser.getIdToken(true);if(!auth.currentUser.emailVerified)return say('এখনো verify হয়নি।');await route()});
+$('reset').onclick=run(async()=>{await A.sendPasswordResetEmail(auth,$('email').value.trim());say('Check your email.')});
+$('resend').onclick=run(async()=>{await A.sendEmailVerification(auth.currentUser);say('Link sent.')});
+$('verified').onclick=run(async()=>{await A.reload(auth.currentUser);await auth.currentUser.getIdToken(true);if(!auth.currentUser.emailVerified)return say('Not verified yet.');await route()});
 $('send').onclick=run(async()=>{
-  const name=$('name').value.trim();if(!name)return say('নাম লেখো।');
+  const name=$('name').value.trim();if(!name)return say('Please enter your name.');
   await D.setDoc(D.doc(db,'users',auth.currentUser.uid),{name,college:$('college').value.trim(),phone:$('phone').value.trim(),email:auth.currentUser.email,status:'pending',createdAt:D.serverTimestamp(),lastSeen:D.serverTimestamp(),seconds:0});
   await route();
 });
@@ -140,7 +140,7 @@ $('check').onclick=run(route);
 $('refresh').onclick=run(loadList);
 $('logout').onclick=run(()=>A.signOut(auth));
 A.onAuthStateChanged(auth,()=>run(route)());
-}catch(e){say('লোড হয়নি। ইন্টারনেট চালু করে আবার খোলো।')}
+}catch(e){say('Could not load. Turn on the internet and reopen.')}
 </script>
 </body>
 </html>
