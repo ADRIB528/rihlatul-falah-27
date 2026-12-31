@@ -1,0 +1,18 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RF27 AI check</title>
+<style>body{font-family:sans-serif;padding:16px;line-height:1.7;word-break:break-word}p{padding:10px;border-radius:10px;background:#eee;color:#111}.ok{background:#d8f5df}.no{background:#ffe0de}</style></head>
+<body><h3>RF27 AI পরীক্ষা</h3><div id="o"></div>
+<script>
+const KEY='6LdhflQuAAAAAKUbRtqWHaEG_g9BfKcvTcQveqL7',API='AIzaSyBZlsczCWBGDDi9GhlVd7nOnQMFAGryVX4',APP='1:102328165151:web:13b3c8b129967b6d41862a';
+const log=(t,c)=>{const p=document.createElement('p');p.textContent=t;if(c)p.className=c;document.getElementById('o').append(p)};
+const wait=(pr,ms=20000)=>Promise.race([pr,new Promise((_,n)=>setTimeout(()=>n(new Error('সময় শেষ, কোনো উত্তর আসেনি')),ms))]);
+log('Domain (এটাই key-এর list-এ থাকতে হবে): '+location.hostname);
+(async()=>{let token;
+ try{await wait(new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://www.google.com/recaptcha/enterprise.js?render='+KEY;s.onload=ok;s.onerror=()=>no(new Error('reCAPTCHA script load হয়নি (network/ad blocker)'));document.head.append(s)}));
+  await wait(new Promise(r=>grecaptcha.enterprise.ready(r)));
+  token=await wait(grecaptcha.enterprise.execute(KEY,{action:'check'}));log('ধাপ ১ ✅ reCAPTCHA কাজ করছে','ok')}
+ catch(e){return log('ধাপ ১ ❌ reCAPTCHA: '+(e&&e.message||e||'অজানা error'),'no')}
+ try{const r=await wait(fetch(`https://firebaseappcheck.googleapis.com/v1/projects/rihlatul-falah-27/apps/${APP}:exchangeRecaptchaEnterpriseToken?key=${API}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({recaptchaEnterpriseToken:token})}));
+  const j=await r.json();
+  if(r.ok)log('ধাপ ২ ✅ App Check পাশ করেছে। সমস্যা এখানে নেই।','ok');else log(`ধাপ ২ ❌ ${r.status}: ${j.error?.message}`,'no')}
+ catch(e){log('ধাপ ২ ❌ '+e.message,'no')}})();
+</script></body></html>
