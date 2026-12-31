@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#34226f">
+<meta name="description" content="Rihlatul Falah 27 — a personal study, prayer and discipline tracker for Mission 80.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Rihlatul Falah 27</title>
+<style>
+:root{--ink:#20213b;--muted:#777994;--paper:#f5f3fb;--white:#fff;--purple:#34226f;--violet:#6d3db2;--blue:#2762cf;--teal:#0e827c;--green:#16864e;--orange:#ce591b;--red:#c1264d;--gold:#a96a0b;--line:#e9e6f2;--shadow:0 10px 30px rgba(42,31,89,.08);--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:0 auto;padding:22px 22px 108px}.hero{position:relative;overflow:hidden;border-radius:27px;padding:26px 28px 23px;color:#fff;background:linear-gradient(112deg,#25205f 0%,#552080 55%,#9b155c 100%);box-shadow:0 17px 36px rgba(51,32,102,.21)}.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.14);border-radius:50%;pointer-events:none}.hero:before{width:280px;height:280px;right:-75px;top:-150px}.hero:after{width:190px;height:190px;right:65px;bottom:-145px}.hero-top{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.arabic{font-size:18px;color:#f4d36b;font-weight:800;letter-spacing:.02em}.brand{margin:5px 0 2px;font-size:clamp(25px,4vw,36px);line-height:1.1;letter-spacing:.035em;font-weight:850}.tagline{font-size:13px;color:#f2d977;font-weight:750;letter-spacing:.07em}.subline{font-size:13px;color:#e9e3f5;margin-top:4px}.launch-pill{white-space:nowrap;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.12);padding:8px 12px;font-size:12px;font-weight:750}.hero-goals{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.goal{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.09);border-radius:13px;padding:10px 13px}.goal span{display:block;font-size:10px;font-weight:800;color:#f4d36b;letter-spacing:.09em;text-transform:uppercase}.goal strong{display:block;margin-top:3px;font-size:14px}.nav{display:flex;gap:8px;margin:18px 0 17px;padding:6px;background:#ebe8f5;border-radius:15px}.nav button{flex:1;border:0;border-radius:11px;background:transparent;color:#65617d;padding:11px 10px;font-size:13px;font-weight:800;transition:.18s}.nav button.active{background:#fff;color:var(--purple);box-shadow:0 3px 10px rgba(35,24,75,.08)}.nav .nav-icon{margin-right:6px}.view{display:none}.view.active{display:block}.grid{display:grid;gap:15px}.overview{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.metric{border-radius:18px;padding:16px 17px;background:#fff;box-shadow:var(--shadow);border:1px solid #efedf5;min-height:112px}.metric .m-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.metric .m-value{font-size:28px;font-weight:850;letter-spacing:-.04em;margin-top:7px;line-height:1}.metric .m-foot{font-size:11px;color:var(--muted);margin-top:7px}.metric.purple .m-value{color:var(--violet)}.metric.teal .m-value{color:var(--teal)}.metric.orange .m-value{color:var(--orange)}.metric.blue .m-value{color:var(--blue)}.main-grid{grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);align-items:start}.card{background:#fff;border:1px solid #eeebf4;border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);margin-bottom:15px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.card-title{font-size:16px;font-weight:850;margin:0}.card-kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}.date-control{display:flex;align-items:center;gap:8px}.date-control input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:12px;background:#fbfaff}.status-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;background:#eef9f4;color:#15754b;font-size:11px;font-weight:800}.status-chip.future{background:#fff5e8;color:#9b5b09}.timer-box{background:linear-gradient(135deg,#f2efff,#f7f5ff);border:1px solid #e6defe;border-radius:17px;padding:16px}.timer-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.timer-value{font-size:34px;letter-spacing:-.05em;font-weight:900;color:#412b81;font-variant-numeric:tabular-nums}.timer-status{font-size:11px;color:#706a8d;font-weight:700;margin-top:2px}.timer-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:10px 14px;font-size:12px;font-weight:850;transition:transform .15s,opacity .15s}.btn:active{transform:scale(.97)}.btn-primary{background:var(--purple);color:#fff}.btn-soft{background:#eee9fb;color:#49318b}.btn-teal{background:#e3f6f2;color:#08786e}.btn-orange{background:#fff0e4;color:#ac4b12}.btn-red{background:#fff0f3;color:#b32348}.btn-ghost{background:#f4f2f8;color:#65617d}.btn:disabled{opacity:.4;cursor:not-allowed}.field-row{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end;margin-top:13px}.field label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:#fcfbff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#a78bdb;box-shadow:0 0 0 3px #eee8fb}.unit{font-size:11px;color:var(--muted);margin-top:8px}.progress-track{height:9px;background:#eeecf4;border-radius:99px;overflow:hidden}.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7250bb,#bd4185);width:0;transition:width .3s}.progress-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin:8px 0 6px}.prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.prayer{border:1px solid var(--line);border-radius:13px;padding:11px 6px;text-align:center;background:#fcfbff;cursor:pointer;transition:.15s}.prayer.done{background:#eaf8f1;border-color:#bfe9d3}.prayer .p-check{width:22px;height:22px;border-radius:50%;margin:0 auto 7px;display:grid;place-items:center;background:#efedf5;color:#8b879b;font-size:12px;font-weight:900}.prayer.done .p-check{background:#16864e;color:#fff}.prayer strong{display:block;font-size:11px}.prayer small{display:block;font-size:9px;color:var(--muted);margin-top:3px}.mini-note{font-size:11px;line-height:1.5;color:var(--muted);margin:12px 0 0}.discipline-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.discipline-count{display:flex;align-items:baseline;gap:7px}.discipline-count strong{font-size:29px;color:var(--red);font-weight:900}.discipline-count span{font-size:11px;color:var(--muted)}.break-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.break-tag{font-size:10px;padding:5px 8px;border-radius:999px;background:#fff1f3;color:#a32c4a}.penalty-list{display:grid;gap:9px}.penalty-item{display:grid;grid-template-columns:30px 1fr auto;gap:9px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:10px}.penalty-num{width:27px;height:27px;border-radius:9px;background:#fff0f4;color:#b21d48;display:grid;place-items:center;font-size:12px;font-weight:900}.penalty-item select{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:11px;background:#fff;color:var(--ink)}.done-btn{border:0;border-radius:9px;padding:8px 10px;background:#f1eff6;color:#77728d;font-size:10px;font-weight:850}.done-btn.done{background:#e5f6ed;color:#16744b}.empty-state{padding:14px;border:1px dashed #dcd7e9;border-radius:13px;text-align:center;color:var(--muted);font-size:12px}.alert{border-radius:13px;padding:11px 12px;background:#fff7e9;color:#83510f;font-size:11px;line-height:1.55;margin-top:12px}.commitment{background:#f0edff;border:1px solid #ded6fa;border-radius:15px;padding:15px;text-align:center;margin-bottom:15px}.commitment strong{display:block;color:#403080;font-size:12px;letter-spacing:.06em}.commitment p{font-size:13px;margin:7px 0 0;color:#4b4669}.section-grid{grid-template-columns:1fr 1fr;align-items:start}.stat-card{padding:17px;border-radius:17px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}.stat-card h3{margin:0 0 12px;font-size:14px}.big-stat{font-size:27px;font-weight:900;letter-spacing:-.04em}.stat-sub{font-size:11px;color:var(--muted);margin-top:4px}.bar-list{display:grid;gap:11px;margin-top:14px}.bar-row{display:grid;grid-template-columns:68px 1fr 55px;gap:9px;align-items:center;font-size:11px}.bar-row span:first-child{color:var(--muted);font-weight:750}.bar-row b{text-align:right;font-variant-numeric:tabular-nums}.bar-track{height:8px;border-radius:99px;background:#efedf5;overflow:hidden}.bar-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f73d3,#4db5b0)}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.calendar-head h2{font-size:17px;margin:0}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal-weekday{text-align:center;color:var(--muted);font-size:10px;font-weight:850;padding:5px}.cal-day{min-height:62px;border:1px solid #eeebf4;border-radius:11px;background:#fff;padding:7px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:var(--ink)}.cal-day.muted{opacity:.35}.cal-day.selected{outline:2px solid #7553bd;border-color:#7553bd;background:#f5f1ff}.cal-day.complete{background:#eaf8f1;border-color:#c5ecd7}.cal-day.partial{background:#fff6e8;border-color:#f2dfbb}.cal-day .day-n{font-size:11px;font-weight:850}.cal-day .day-h{font-size:9px;color:var(--muted)}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.rule-list{display:grid;gap:10px}.rule{display:grid;grid-template-columns:35px 1fr;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px}.rule-n{width:30px;height:30px;border-radius:10px;background:#f0ecfb;color:#513890;display:grid;place-items:center;font-weight:900;font-size:11px}.rule h4{margin:0 0 4px;font-size:12px}.rule p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.settings-row:last-child{border-bottom:0}.settings-row strong{display:block;font-size:12px}.settings-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.rule-item{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-top:5px}.rule-item p{overflow-wrap:anywhere;white-space:pre-wrap}.bottom-note{text-align:center;color:#8a879d;font-size:10px;margin:17px 0 0}.mobile-bottom{display:none}.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#252044;color:#fff;border-radius:12px;padding:11px 15px;font-size:12px;font-weight:750;box-shadow:0 8px 25px #24204240;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}.muted{color:var(--muted)}.hidden{display:none!important}
+@media(max-width:800px){.shell{padding:12px 12px 100px}.hero{padding:21px 18px 18px;border-radius:22px}.hero-goals{gap:7px}.goal{padding:9px}.goal strong{font-size:12px}.overview{grid-template-columns:repeat(2,1fr);gap:10px}.metric{min-height:100px;padding:14px}.metric .m-value{font-size:25px}.main-grid{grid-template-columns:1fr;gap:0}.section-grid{grid-template-columns:1fr}.nav{display:none}.mobile-bottom{position:fixed;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:7px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid #e9e5f1;border-radius:17px;box-shadow:0 8px 25px #33235b20}.mobile-bottom button{border:0;background:transparent;border-radius:11px;padding:8px 3px;color:#77728d;font-size:10px;font-weight:800}.mobile-bottom button.active{background:#f0ecfb;color:#452e84}.mobile-bottom span{display:block;font-size:17px;margin-bottom:2px}.field-row{grid-template-columns:1fr 1fr}.field-row .btn{grid-column:1/-1}.prayers{gap:5px}.prayer{padding:9px 2px}.prayer strong{font-size:10px}.cal-day{min-height:51px;padding:5px}.cal-day .day-h{font-size:8px}.card{padding:16px;margin-bottom:12px}.timer-row{align-items:flex-start;flex-direction:column}.timer-actions{width:100%}.timer-actions .btn{flex:1}.launch-pill{font-size:10px;padding:7px 9px}.brand{font-size:26px}}
+@media(max-width:390px){.arabic{font-size:16px}.brand{font-size:23px}.goal span{font-size:9px}.goal strong{font-size:11px}.metric .m-value{font-size:23px}.date-control input{max-width:132px}.card-head{align-items:flex-start}.prayer small{font-size:8px}}
+.brand{white-space:nowrap;letter-spacing:0;font-size:min(36px,4.9vw)!important}.goal.launch{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.launch strong{font-variant-numeric:tabular-nums}
+.launch-pill{position:absolute;right:0;top:0}.arabic{text-align:left}
+.launch-pill{display:none}
+.todo-add{display:flex;gap:8px;flex-wrap:wrap}.todo-add input{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);min-width:0}#todoText{flex:1 1 180px}#todoMin{width:96px}
+.todo{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;padding:13px 0;border-bottom:2px dashed var(--line)}.todo>input{width:24px;height:24px;accent-color:var(--green)}.todo-name{font-weight:700;overflow-wrap:anywhere}.todo.done .todo-name{text-decoration:line-through;color:var(--muted)}.todo-del{border:0;background:none;color:var(--muted);font-size:20px}.todo-line{grid-column:2/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}.todo-line input{width:70px;border:1px solid var(--line);border-radius:9px;padding:5px 7px}.todo .progress-track{grid-column:2/-1}.todo-pct{margin-left:auto;font-weight:800;color:var(--violet);font-variant-numeric:tabular-nums}
+</style>
+<style>
+#gate{position:fixed;inset:0;z-index:100;overflow:auto;background:linear-gradient(160deg,#1d1650,#4b1d78 60%,#8a1a63);color:#211b45;padding:calc(env(safe-area-inset-top,0px) + 28px) 16px 40px}
+#gate[hidden],#gate [hidden],#accountBtn[hidden]{display:none!important}
+body.locked{overflow:hidden}
+#gate main{max-width:440px;margin:auto;padding:0}
+#gate .g-brand{text-align:center;color:#fff;margin-bottom:22px}
+#gate .g-mark{font:700 44px Georgia,serif;color:#e8c46a;letter-spacing:2px}
+#gate .g-brand div+div{letter-spacing:4px;font-size:12px;opacity:.85}
+#gate .card{background:#fff;border-radius:22px;padding:22px;margin:0 0 14px;box-shadow:0 14px 40px #0004;overflow-wrap:anywhere}
+#gate input,#gate button{display:block;box-sizing:border-box;width:100%;font:inherit;padding:14px;margin:10px 0 0;border-radius:14px;border:1px solid #ddd7f0;background:#fff;color:#211b45}
+#gate button{background:#34226f;color:#fff;border:0;font-weight:600}
+#gate button.alt{background:#efebfb;color:#34226f}
+#gate #g-msg{color:#ffd1d1;text-align:center}
+#gate small{color:#6d6890}
+#accountBtn{position:absolute;right:0;top:0;width:auto;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:99px;padding:8px 14px;font:inherit;font-size:12px;font-weight:700}
+#gate label{display:block;margin-top:14px;font-size:13px;color:#6d6890}
+#gate .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+#gate .stats div{background:#f4f1fd;border-radius:14px;padding:10px 4px;font-size:12px}
+#gate .stats strong{display:block;font-size:24px;color:#34226f}
+#gate button.row{display:flex;align-items:center;gap:10px;background:#f7f5fe;color:#211b45;text-align:left;padding:11px 12px}
+#gate .row i{font-style:normal;font-weight:700;color:#8a1a63;min-width:22px}
+#gate .row span{flex:1}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;background:#f5a623;box-shadow:0 0 8px 2px #f5a62388}
+.dot.approved{background:#19c463;box-shadow:0 0 9px 3px #19c46388;animation:glow 1.6s ease-in-out infinite}
+.dot.blocked{background:#e5383b;box-shadow:0 0 9px 3px #e5383b88}
+@keyframes glow{50%{box-shadow:0 0 3px 1px #19c46355}}
+#gate .head{display:flex;gap:12px;align-items:center}
+#gate .avatar{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#34226f,#8a1a63);color:#e8c46a;font-weight:700;font-size:20px}
+#gate .who{flex:1;min-width:0;font-weight:700}
+#gate .who div+div{font-size:13px}
+#gate .badge{display:inline-flex;align-items:center;gap:8px;margin:14px 0 8px;font-weight:700;text-transform:capitalize}
+#gate .info{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+#gate .info span:nth-child(odd){color:#6d6890}
+#gate .acts{display:flex;gap:10px}
+#gate textarea,#gate select{display:block;box-sizing:border-box;width:100%;font:inherit;padding:12px;margin:10px 0 0;border-radius:14px;border:1px solid #ddd7f0;background:#fff;color:#211b45}
+#gate input[type=range]{padding:0;accent-color:#34226f}
+#gate details{border-top:1px solid #eee;padding:10px 0}#gate summary{font-weight:700;cursor:pointer}#gate details p{font-size:14px;margin:8px 0 0;line-height:1.6}
+#gate .fb{border-top:1px solid #eee;padding:12px 0}#gate .fb p{white-space:pre-wrap;margin:6px 0}
+#noticeBar{margin-top:14px;padding:13px 15px;border-radius:14px;background:#fff7e9;border:1px solid #f2dfbb;color:#6f430a;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+ <div class="hero-top">
+<button id="accountBtn" type="button" hidden>ACCOUNT</button>
+  <div><div class="arabic" lang="ar" dir="rtl">رِحْلَةُ الْفَلَاح</div><h1 class="brand">PROJECT RIHLATUL FALAH 27</h1><div class="tagline">2027 | THE YEAR OF TRANSFORMATION · MISSION 80 · Version 14</div><div class="subline">A Journey Towards Success, Growth &amp; Barakah</div></div>
+  <div class="launch-pill" id="dayPill">MISSION 80</div>
+ </div>
+ <div class="hero-goals">
+  <div class="goal"><span>Start date</span><strong>1 January 2027</strong></div>
+  <div class="goal"><span>Primary goal</span><strong id="goalPrimary">HSC 2027</strong></div>
+  <div class="goal"><span>Ultimate goal</span><strong id="goalUltimate">University Admission</strong></div>
+  <div class="goal launch"><div><span>Bangladesh time</span><strong id="bdClock">--:--:--</strong></div><div><span id="launchLabel">Launch in</span><strong id="launchCount">--</strong></div></div>
+ </div>
+</header>
+<div id="noticeBar" role="status" hidden></div>
+<nav class="nav" aria-label="Main navigation">
+ <button class="active" data-view="today"><span class="nav-icon">◷</span>Today</button><button data-view="progress"><span class="nav-icon">▥</span>Progress</button><button data-view="calendar"><span class="nav-icon">▦</span>Calendar</button><button data-view="rules"><span class="nav-icon">✦</span>Mission rules</button><button data-view="more"><span class="nav-icon">✦</span>More</button>
+</nav>
+<main>
+<section class="view active" id="view-today">
+ <div class="card" style="padding:14px 17px;margin-bottom:13px">
+  <div class="card-head" style="margin:0"><div><div class="card-kicker" id="dateLabel">YOUR DAILY CHECK-IN</div><h2 class="card-title" id="selectedDateTitle" style="margin-top:4px">Today</h2></div><div class="date-control"><input id="datePicker" type="date" min="2027-01-01" max="2027-12-31" aria-label="Choose a project date"></div></div>
+ </div>
+ <div class="overview grid">
+  <div class="metric purple"><div class="m-label">Study time today</div><div class="m-value" id="metricHours">0h 00m</div><div class="m-foot"><span id="targetFoot">Target: 11 hours</span></div></div>
+  <div class="metric orange"><div class="m-label">Carry-forward deficit</div><div class="m-value" id="metricDebt">0h</div><div class="m-foot" id="debtFoot">No outstanding deficit</div></div>
+  <div class="metric teal"><div class="m-label">Weekly progress</div><div class="m-value" id="metricWeek">0%</div><div class="m-foot" id="weekFoot">0h of 80h target</div></div>
+  <div class="metric blue"><div class="m-label">Prayer record</div><div class="m-value" id="metricPrayers">0/5</div><div class="m-foot">Daily obligations</div></div>
+ </div>
+ <div class="main-grid grid">
+  <div>
+   <div class="card">
+     <div class="card-head"><div><h3 class="card-title">আজকের To Do List</h3></div><span class="status-chip" id="todoCount">0/0</span></div>
+     <div class="todo-add"><input id="todoText" maxlength="120" placeholder="কী পড়বে? (বিষয়, অধ্যায়)" aria-label="কাজ"><input id="todoMin" type="number" min="1" max="600" placeholder="মিনিট" aria-label="সময় (মিনিট)"><button class="btn btn-primary" id="todoAdd">যোগ করো</button></div>
+     <div id="todoList"></div>
+    </div>
+    <div class="card">
+    <div class="card-head"><div><div class="card-kicker">MISSION 01 · STUDY</div><h3 class="card-title">Study tracker</h3></div><span class="status-chip" id="studyStatus">● In progress</span></div>
+    <div class="timer-box">
+     <div class="timer-row"><div><div class="timer-value" id="timerValue">00:00:00</div><div class="timer-status" id="timerStatus">Study timer is ready</div></div><div class="timer-actions" id="timerActions"><button class="btn btn-primary" data-action="timer-start">▶ Start session</button></div></div>
+    </div>
+    <div class="progress-meta"><span>Daily target progress</span><b id="dailyProgressText">0h / 11h</b></div><div class="progress-track"><div class="progress-fill" id="dailyProgressBar"></div></div>
+    <div class="field-row">
+     <div class="field"><label for="manualH">Manual hours</label><input id="manualH" type="number" min="0" max="24" step="1" placeholder="0"></div>
+     <div class="field"><label for="manualM">Extra minutes</label><input id="manualM" type="number" min="0" max="59" step="1" placeholder="0"></div>
+     <button class="btn btn-soft" data-action="save-hours">Save time</button>
+    </div>
+    <div class="unit">Timer sessions are added automatically. Manual time is added to timer time.</div>
+   </div>
+   <div class="card">
+    <div class="card-head"><div><div class="card-kicker">MISSION 03 · DAILY OBLIGATIONS</div><h3 class="card-title">Five daily prayers</h3></div><span class="status-chip" id="prayerStatus">0 of 5</span></div>
+    <div class="prayers" id="prayerGrid"></div>
+    <p class="mini-note">Keep an honest completion record. For missed prayers, follow Islamic guidance.</p>
+   </div>
+   <div class="card">
+    <div class="card-head"><div><div class="card-kicker">MISSION 04 · SELF-DISCIPLINE</div><h3 class="card-title">Discipline log</h3></div><span class="status-chip" id="breakStatus">0 recorded</span></div>
+    <div class="discipline-row"><div><div class="discipline-count"><strong id="breakCount">0</strong><span>discipline breaks</span></div><div class="mini-note" style="margin-top:3px">Each recorded break = 1 penalty unit, subject to the daily cap.</div></div><button class="btn btn-red" data-action="record-break">＋ Record a break</button></div>
+    <div id="breakList" class="break-list"></div>
+    <div style="margin-top:10px"><button class="btn btn-ghost" data-action="undo-break" id="undoBreak" disabled>Undo last record</button></div>
+   </div>
+  </div>
+  <div>
+   <div class="card">
+    <div class="card-head"><div><div class="card-kicker">MISSION 06 · PENALTY</div><h3 class="card-title">Penalty units</h3></div><span class="status-chip" id="penaltyStatus">0 / 3 units</span></div>
+    <div class="progress-meta"><span>Generated today</span><b id="penaltyMath">0 deficit + 0 breaks</b></div>
+    <div id="penaltyList" class="penalty-list"></div>
+    <div class="alert">Choose ONE exercise for each unit. Maximum 3 units per day; extra units are dropped. Completing a penalty does not erase the study deficit. Stay safe and stop if you feel pain or injury.</div>
+   </div>
+   <div class="card">
+    <div class="card-head"><div><div class="card-kicker">DAILY REFLECTION</div><h3 class="card-title">Notes to self</h3></div><span class="card-kicker">PRIVATE</span></div>
+    <div class="field"><textarea id="dailyNote" rows="4" placeholder="What went well today? What needs to improve tomorrow?"></textarea></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:9px"><button class="btn btn-soft" data-action="save-note">Save reflection</button></div>
+   </div>
+   <div class="commitment"><strong>THE COMMITMENT</strong><p>A failed day does not define my future. I must keep going.</p></div>
+  </div>
+ </div>
+</section>
+<section class="view" id="view-progress">
+ <div class="card"><div class="card-head"><div><div class="card-kicker">MISSION 80 · PERFORMANCE</div><h2 class="card-title">Your progress overview</h2></div><div class="date-control"><input id="progressDate" type="date" min="2027-01-01" max="2027-12-31" aria-label="Progress date"></div></div><p class="mini-note" style="margin:0">Weekly targets follow seven-day project weeks beginning 1 January. Monthly target is 350 hours, as set in your commitment sheet.</p></div>
+ <div class="grid section-grid">
+  <div class="stat-card"><div class="card-kicker">CURRENT PROJECT WEEK</div><h3 id="weekRange">Week 1 · 1–7 Jan</h3><div class="big-stat" id="weekHours">0h <span class="muted" style="font-size:14px">/ 80h</span></div><div class="progress-track" style="margin-top:12px"><div class="progress-fill" id="weekBar"></div></div><div class="stat-sub" id="weekRemaining">80h remaining</div><div class="bar-list" id="weekDailyBars"></div></div>
+  <div class="stat-card"><div class="card-kicker">CURRENT MONTH</div><h3 id="monthLabel">January 2027</h3><div class="big-stat" id="monthHours">0h <span class="muted" style="font-size:14px">/ 350h</span></div><div class="progress-track" style="margin-top:12px"><div class="progress-fill" id="monthBar"></div></div><div class="stat-sub" id="monthRemaining">350h remaining</div><div class="bar-list" id="monthDailyBars"></div></div>
+ </div>
+ <div class="grid overview" style="margin-top:15px">
+  <div class="metric purple"><div class="m-label">Total study hours</div><div class="m-value" id="totalStudy">0h</div><div class="m-foot">Since 1 January 2027</div></div>
+  <div class="metric orange"><div class="m-label">Current deficit</div><div class="m-value" id="totalDeficit">0h</div><div class="m-foot">After carry-forward adjustments</div></div>
+  <div class="metric teal"><div class="m-label">Prayer completion</div><div class="m-value" id="prayerRate">0%</div><div class="m-foot">Recorded prayers / elapsed days</div></div>
+  <div class="metric blue"><div class="m-label">Discipline breaks</div><div class="m-value" id="totalBreaks">0</div><div class="m-foot">Total recorded</div></div>
+ </div>
+ <div class="card"><div class="card-head"><div><div class="card-kicker">PROJECT RHYTHM</div><h3 class="card-title">Weekly study trend</h3></div></div><div id="weeklyTrend" class="bar-list"></div></div>
+</section>
+<section class="view" id="view-calendar">
+ <div class="card">
+  <div class="calendar-head"><button class="btn btn-ghost" data-action="month-prev">←</button><h2 id="calendarTitle">January 2027</h2><button class="btn btn-ghost" data-action="month-next">→</button></div>
+  <div class="cal-grid" id="calendarGrid"></div>
+  <div class="legend"><span><i class="dot" style="background:#bfe9d3"></i>Target completed</span><span><i class="dot" style="background:#f2dfbb"></i>Some study recorded</span><span><i class="dot" style="background:#eeebf4"></i>No study recorded</span><span>Tap a date to open its daily log.</span></div>
+ </div>
+ <div class="card"><div class="card-head"><div><div class="card-kicker">SELECTED DAY</div><h3 class="card-title" id="calendarSelectedTitle">1 January 2027</h3></div><button class="btn btn-soft" data-action="open-selected">Open daily log →</button></div><div id="calendarSummary" class="mini-note" style="margin:0">Select a day to see its summary.</div></div>
+</section>
+<section class="view" id="view-rules">
+ <div class="card"><div class="card-head"><div><div class="card-kicker">নিজের নিয়ম</div><h2 class="card-title">আমার নিয়ম লেখো</h2></div></div>
+  <div class="field"><textarea id="ruleText" rows="4" maxlength="4000" placeholder="নিজের নিয়ম লেখো। একাধিক হলে প্রতিটা আলাদা লাইনে।" aria-label="নিজের নিয়ম"></textarea></div>
+  <div class="field" style="margin-top:8px"><select id="ruleTopic" aria-label="কোন বক্সে"></select></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary" id="ruleAdd">যোগ করো</button><button class="btn btn-soft" id="ruleSuggest">টার্গেট দেখে নিয়ম সাজেস্ট করো</button></div>
+  <p class="mini-note">নিয়মগুলো শুধু এই ফোনে, তোমার অ্যাকাউন্টের নামে সেভ থাকে।</p>
+ </div>
+ <div class="card"><div class="card-head"><div><div class="card-kicker">MY COMMITMENT</div><h2 class="card-title">Mission rules</h2></div><span class="status-chip">2027</span></div>
+  <div class="rule-list" id="ruleList"></div>
+ </div>
+ <div class="card"><div class="card-head"><div><div class="card-kicker">YOUR DATA</div><h3 class="card-title">Backup &amp; settings</h3></div></div>
+  <div class="settings-row"><div><strong>Export backup</strong><small>Download all your logs and settings as a JSON file.</small></div><button class="btn btn-soft" data-action="export">Export</button></div>
+  <div class="settings-row"><div><strong>Restore backup</strong><small>Import a backup previously exported from this app.</small></div><button class="btn btn-soft" data-action="import">Import</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
+  <div class="settings-row"><div><strong>Reset all data</strong><small>Permanently clear this browser's Rihlatul Falah records.</small></div><button class="btn btn-red" data-action="reset">Reset</button></div>
+  <p class="mini-note">Your records are saved on this device in this browser. There is no account or cloud sync. Export a backup regularly, especially before changing phones or clearing browser data.</p>
+ </div>
+</section>
+<section class="view" id="view-more">
+<div class="card"><h3 class="card-title">আজকের Feedback</h3><p id="xFeed"></p></div>
+<div class="card"><h3 class="card-title">⏳ Exam Countdown</h3><div class="xr"><input id="xEn" placeholder="পরীক্ষার নাম"><input id="xEd" type="datetime-local"><button class="btn btn-primary" id="xEa">যোগ</button></div><div id="xEl"></div></div>
+<div class="card"><h3 class="card-title">🎯 Focus Mode</h3><div class="timer-value" id="xFt">25:00</div><p id="xFs" class="mini-note"></p><div class="xr" id="xFp"></div><div class="xr"><input id="xFc" type="number" min="1" max="180" placeholder="Custom মিনিট"><button class="btn btn-primary" id="xFgo">▶ শুরু</button><button class="btn btn-ghost" id="xFx">Reset</button></div></div>
+<div class="card"><h3 class="card-title">📝 Target তালিকা</h3><div class="xr"><select id="xTk"><option>দৈনিক</option><option>সাপ্তাহিক</option><option>মাসিক</option></select><input id="xTn" placeholder="Target লেখো"><button class="btn btn-primary" id="xTa">যোগ</button></div><b>বাকি</b><div id="xTo"></div><b>সম্পন্ন</b><div id="xTd"></div></div>
+<div class="card"><h3 class="card-title">🌱 ভালো অভ্যাস</h3><div class="xr"><input id="xHn" placeholder="নতুন অভ্যাস"><button class="btn btn-primary" id="xHa">যোগ</button></div><div id="xHl"></div></div>
+<div class="card"><h3 class="card-title">📅 Weekly Exam Routine</h3><p class="mini-note">প্রতি লাইনে একটা বিষয়। যেমন: Physics: অধ্যায় ১, অধ্যায় ২</p><textarea id="xRs" rows="4" style="width:100%"></textarea><div class="xr"><input id="xRn" type="number" min="1" max="30" value="7" aria-label="কত দিনে"><button class="btn btn-primary" id="xRa">Routine বানাও</button></div><div id="xRl"></div></div>
+<div class="card"><h3 class="card-title">🏆 Achievement Gallery</h3><div id="xG"></div></div>
+<div class="card"><h3 class="card-title">🌿 Relaxation</h3><p id="xQ"></p><div class="xr"><button class="btn btn-teal" id="xBr">Deep Breathing</button><button class="btn btn-soft" id="xEye">চোখের বিশ্রাম ২০ সেকেন্ড</button><button class="btn btn-orange" id="xMg">Memory Game</button></div><h2 id="xRx" style="text-align:center"></h2><div id="xM" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div></div>
+</section>
+</main>
+<div class="bottom-note">NO EXCUSES. NO SURRENDER. KEEP MOVING FORWARD.</div>
+</div>
+<nav class="mobile-bottom" aria-label="Mobile navigation"><button class="active" data-view="today"><span>◷</span>Today</button><button data-view="progress"><span>▥</span>Progress</button><button data-view="calendar"><span>▦</span>Calendar</button><button data-view="rules"><span>✦</span>Rules</button><button data-view="more"><span>✦</span>More</button></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+'use strict';
+const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const TEST=read('rf27-test')==='1';
+const START=TEST?'2026-12-30':'2027-01-01', END='2027-12-31', STORAGE=TEST?'rihlatulFalah27.test':'rihlatulFalah27.v1';
+let CFG={};try{CFG=JSON.parse(read('rf27-settings'))||{}}catch(e){}
+const num=(v,d,max)=>Number(v)>=1&&Number(v)<=max?Number(v):d;
+const DT=num(CFG.daily,11,18),WT=num(CFG.weekly,80,126),MT=num(CFG.monthly,350,558);
+const PRAYERS=[['Fajr','ফজর'],['Dhuhr','যোহর'],['Asr','আসর'],['Maghrib','মাগরিব'],['Isha','এশা']];
+const EXERCISES=[['push','Push-ups · 10 reps'],['squat','Squats · 15 reps'],['plank','Plank / Wall Sit · 30 sec'],['lunge','Lunges · 10 reps']];
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const localKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fromKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12,0,0,0)};
+const addDays=(k,n)=>{const d=fromKey(k);d.setDate(d.getDate()+n);return localKey(d)};
+const dayDiff=(a,b)=>Math.round((fromKey(b)-fromKey(a))/86400000);
+const todayKey=()=>localKey(new Date());
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const fmtDate=k=>fromKey(k).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const monthName=(y,m)=>new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
+const fmtHours=h=>{const total=Math.round(Math.max(0,h)*60);return `${Math.floor(total/60)}h ${String(total%60).padStart(2,'0')}m`};
+const shortHours=h=>`${Math.floor(Math.max(0,h)+1e-8)}h`;
+const fmtClock=ms=>{let s=Math.floor(ms/1000);const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`};
+const blankLog=()=>({manualMinutes:0,sessionMs:0,prayers:{},breaks:[],penaltyChoices:[],penaltyDone:[],note:''});
+let data=load(), selectedDate=(todayKey()<START?START:todayKey()>END?END:todayKey()), activeView='today', calendarCursor=fromKey(selectedDate), toastTimer=null;
+function load(){try{const raw=localStorage.getItem(STORAGE);if(!raw)return {version:1,logs:{},activeSession:null};const p=JSON.parse(raw);if(!p||p.version!==1||typeof p.logs!=='object')throw 0;return {version:1,logs:p.logs||{},activeSession:p.activeSession||null,act:p.act||null}}catch(e){return {version:1,logs:{},activeSession:null}}}
+function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(data))}catch(e){notify('Could not save. Browser storage may be full.')}}
+function logFor(k){if(!data.logs[k])data.logs[k]=blankLog();const l=data.logs[k];l.manualMinutes=Number(l.manualMinutes)||0;l.sessionMs=Number(l.sessionMs)||0;l.prayers=l.prayers||{};l.breaks=Array.isArray(l.breaks)?l.breaks:[];l.penaltyChoices=Array.isArray(l.penaltyChoices)?l.penaltyChoices:[];l.penaltyDone=Array.isArray(l.penaltyDone)?l.penaltyDone:[];return l}
+function hoursFor(k){const l=data.logs[k];return l?((Number(l.manualMinutes)||0)+(Number(l.sessionMs)||0)/60000)/60:0}
+function totalPrayerCount(k){const p=(data.logs[k]||{}).prayers||{};return PRAYERS.reduce((n,[name])=>n+(p[name]?1:0),0)}
+function breakCount(k){return ((data.logs[k]||{}).breaks||[]).length}
+function totalPenalty(k){const r=debtInfo(k);return r.units}
+// The balance is never negative: extra study clears old deficit, but a cleared deficit is not re-created as a credit.
+function debtInfo(k){if(k<START)return {balance:0,prev:0,deficitUnits:0,units:0,breaks:0};const end=k>todayKey()?todayKey():k;if(end<START)return {balance:0,prev:0,deficitUnits:0,units:0,breaks:0};let balance=0,prev=0,current={balance:0,prev:0,deficitUnits:0,units:0,breaks:0};for(let day=START;day<=end;day=addDays(day,1)){prev=balance;const next=Math.max(0,balance+DT-hoursFor(day));const fullHours=Math.max(0,Math.floor(next+1e-8)-Math.floor(balance+1e-8));const br=breakCount(day);const units=Math.min(3,fullHours+br);balance=next;if(day===k)current={balance,prev,deficitUnits:fullHours,units,breaks:br};}if(k>end){current={balance,prev:balance,deficitUnits:0,units:0,breaks:0}}return current}
+function projectWeek(k){const n=Math.max(0,dayDiff(START,k));const index=Math.floor(n/7);const start=addDays(START,index*7);return {index:index+1,start,end:addDays(start,6)}}
+function weekTotal(k){const w=projectWeek(k);let h=0;for(let d=w.start;d<=w.end;d=addDays(d,1))h+=hoursFor(d);return { ...w,hours:h }}
+function monthTotal(k){const d=fromKey(k),y=d.getFullYear(),m=d.getMonth();const start=localKey(new Date(y,m,1,12));const end=localKey(new Date(y,m+1,0,12));let h=0;for(let x=start;x<=end;x=addDays(x,1))h+=hoursFor(x);return {start,end,hours:h,label:monthName(y,m)}}
+function allTotals(upto=todayKey()){let hours=0,prayers=0,breaks=0,days=0;const end=upto<START?null:(upto>END?END:upto);if(end){for(let d=START;d<=end;d=addDays(d,1)){hours+=hoursFor(d);prayers+=totalPrayerCount(d);breaks+=breakCount(d);days++}}return {hours,prayers,breaks,days}}
+function notify(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
+function setView(v){activeView=v;$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$$('.view').forEach(s=>s.classList.toggle('active',s.id===`view-${v}`));if(v==='progress')renderProgress();if(v==='calendar')renderCalendar();if(v==='today')renderToday()}
+function ensureDate(k){if(k<START||k>END){notify('Choose a date within the 2027 mission.');return false}selectedDate=k;calendarCursor=fromKey(k);$('#datePicker').value=k;$('#progressDate').value=k;renderToday();return true}
+function selectedLog(){return logFor(selectedDate)}
+function renderHeader(){const today=todayKey();const diff=dayDiff(today,START);let label;if(today<START)label=`LAUNCH IN ${diff} DAY${diff===1?'':'S'}`;else if(today>END)label='MISSION COMPLETE';else label=`DAY ${dayDiff(START,today)+1} · 365`;$('#dayPill').textContent=label}
+function renderToday(){renderHeader();const log=selectedLog(),h=hoursFor(selectedDate),debt=debtInfo(selectedDate),week=weekTotal(selectedDate),prayerN=totalPrayerCount(selectedDate),isFuture=selectedDate>todayKey();$('#datePicker').value=selectedDate;$('#selectedDateTitle').textContent=fmtDate(selectedDate);$('#dateLabel').textContent=selectedDate===todayKey()?'YOUR DAILY CHECK-IN':(isFuture?'PLANNED DAY':'DAILY RECORD');$('#metricHours').textContent=fmtHours(h);$('#metricDebt').textContent=fmtHours(debt.balance);$('#debtFoot').textContent=debt.balance>0?`${debt.balance.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')}h outstanding`:'No outstanding deficit';$('#metricWeek').textContent=`${Math.round(week.hours/WT*100)}%` ;$('#weekFoot').textContent=`${week.hours.toFixed(1)}h of ${WT}h target` ;$('#metricPrayers').textContent=`${prayerN}/5`;
+ const pct=clamp(h/DT*100,0,100);$('#dailyProgressText').textContent=`${fmtHours(h)} / ${DT}h` ;$('#dailyProgressBar').style.width=pct+'%';$('#studyStatus').textContent=h>=DT?'✓ Daily target reached':isFuture?'◷ Planned day':'● In progress';$('#studyStatus').className='status-chip'+(isFuture?' future':'');
+ $('#manualH').value=Math.floor(log.manualMinutes/60);$('#manualM').value=log.manualMinutes%60;$('#dailyNote').value=log.note||'';
+ renderTimer();renderTodos();renderPrayers(log);renderDiscipline(log);renderPenalty(log,debt);
+}
+const todos=k=>{const l=logFor(k);if(!Array.isArray(l.todos))l.todos=[];return l.todos};
+const spent=t=>Math.min(t.min*60000,t.ms+(t.run?Date.now()-t.run:0));
+const pctOf=t=>Math.floor(spent(t)/(t.min*60000)*100);
+const leftText=t=>`বাকি ${fmtClock(Math.ceil((t.min*60000-spent(t))/1000)*1000)}`;
+const stop=t=>{const n=spent(t),d=n-t.ms;if(t.run&&d>0){const e=Math.min(Date.now(),t.run+d);addSpan('todo',e-d,e)}t.ms=n;t.run=0};
+let audio=null;
+function beep(){try{[0,.4,.8].forEach(d=>{const o=audio.createOscillator();o.connect(audio.destination);o.frequency.value=880;o.start(audio.currentTime+d);o.stop(audio.currentTime+d+.25)})}catch(e){}}
+function renderTodos(){const list=todos(selectedDate),root=$('#todoList');root.textContent='';$('#todoCount').textContent=`${list.filter(t=>t.done).length}/${list.length} শেষ`;
+ if(!list.length){root.innerHTML='<p style="color:var(--muted)">এখনো কোনো কাজ নেই। উপরে লিখে যোগ করো।</p>';return}
+ list.forEach(t=>{const row=document.createElement('div');row.className='todo'+(t.done?' done':'');row.dataset.id=t.id;const p=pctOf(t);
+  row.innerHTML=`<input type="checkbox" aria-label="শেষ" ${t.done?'checked':''}><span class="todo-name"></span><button class="todo-del" aria-label="মুছে ফেলো">×</button><div class="todo-line"><label><input class="todo-time" type="number" min="1" max="600" value="${t.min}"> মিনিট</label><button class="btn btn-soft todo-run" ${t.done||p>=100?'disabled':''}>${t.run?'Ⅱ থামাও':'▶ শুরু'}</button><span class="todo-left">${leftText(t)}</span><span class="todo-pct">${p}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div>`;
+  row.querySelector('.todo-name').textContent=t.text;root.appendChild(row)})}
+function addTodo(){const text=$('#todoText').value.trim(),min=Math.round(Number($('#todoMin').value));if(!text)return notify('কাজটা লেখো।');if(!(min>=1&&min<=600))return notify('১ থেকে ৬০০ মিনিটের মধ্যে সময় দাও।');todos(selectedDate).push({id:Date.now().toString(36),text,min,done:false,ms:0,run:0});persist();$('#todoText').value='';$('#todoMin').value='';renderTodos()}
+$('#todoAdd').addEventListener('click',addTodo);
+['#todoText','#todoMin'].forEach(q=>$(q).addEventListener('keydown',e=>{if(e.key==='Enter')addTodo()}));
+const findTodo=el=>todos(selectedDate).find(t=>t.id===el.closest('.todo').dataset.id);
+$('#todoList').addEventListener('click',e=>{const run=e.target.closest('.todo-run'),del=e.target.closest('.todo-del');if(!run&&!del)return;const t=findTodo(e.target);
+ if(del){stop(t);if(!confirm('এই কাজটি মুছবে?'))return;const l=todos(selectedDate);l.splice(l.indexOf(t),1)}
+ else if(t.run)stop(t);else{stopAct();window.rf27StopFocus();Object.values(data.logs).forEach(l=>(l.todos||[]).forEach(x=>{if(x.run)stop(x)}));t.run=Date.now();try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(x){}}
+ persist();renderToday()});
+$('#todoList').addEventListener('change',e=>{const t=findTodo(e.target);if(e.target.type==='checkbox'){stop(t);t.done=e.target.checked}else{const m=Math.round(Number(e.target.value));if(m>=1&&m<=600){stop(t);t.min=m;t.ms=Math.min(t.ms,m*60000)}}persist();renderToday()});
+setInterval(()=>{Object.entries(data.logs).forEach(([k,l])=>(l.todos||[]).forEach(t=>{if(!t.run)return;const done=pctOf(t)>=100;if(done){stop(t);persist();renderToday();beep();notify(`সময় শেষ: ${t.text}`);if(k===selectedDate)renderTodos();return}
+ if(k!==selectedDate)return;const row=document.querySelector(`.todo[data-id="${t.id}"]`);if(!row)return;const p=pctOf(t);row.querySelector('.todo-pct').textContent=p+'%';row.querySelector('.todo-left').textContent=leftText(t);row.querySelector('.progress-fill').style.width=p+'%'}))},1000);
+function renderTimer(){const s=data.activeSession;let ms=0,status='Study timer is ready',actions='<button class="btn btn-primary" data-action="timer-start">▶ Start session</button>';if(s){ms=sessionElapsed(s);if(s.resumedAt){status='Session running · time is being recorded';actions='<button class="btn btn-soft" data-action="timer-pause">Ⅱ Pause</button><button class="btn btn-primary" data-action="timer-finish">✓ Finish &amp; save</button>'}else{status='Session paused';actions='<button class="btn btn-primary" data-action="timer-resume">▶ Resume</button><button class="btn btn-soft" data-action="timer-finish">✓ Finish &amp; save</button>'}}$('#timerValue').textContent=fmtClock(ms);$('#timerStatus').textContent=status;$('#timerActions').innerHTML=actions}
+function sessionElapsed(s){let total=0;(s.segments||[]).forEach(x=>total+=Math.max(0,x[1]-x[0]));if(s.resumedAt)total+=Date.now()-s.resumedAt;return total}
+function renderPrayers(log){const root=$('#prayerGrid');root.innerHTML=PRAYERS.map(([name,bn])=>{const yes=!!log.prayers[name];return `<button class="prayer ${yes?'done':''}" data-action="toggle-prayer" data-prayer="${name}" aria-pressed="${yes}"><span class="p-check">${yes?'✓':'·'}</span><strong>${name}</strong><small>${bn}</small></button>`}).join('');$('#prayerStatus').textContent=`${totalPrayerCount(selectedDate)} of 5`}
+function renderDiscipline(log){const n=log.breaks.length;$('#breakCount').textContent=n;$('#breakStatus').textContent=`${n} recorded`;$('#undoBreak').disabled=n===0;$('#breakList').innerHTML=log.breaks.slice(-8).map((b,i)=>`<span class="break-tag">Break ${Math.max(1,n-7+i)} · ${new Date(b.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>`).join('')||'<span class="mini-note">No discipline breaks recorded.</span>'}
+function renderPenalty(log,debt){const deficitUnits=debt.deficitUnits,breaks=log.breaks.length,units=Math.min(3,deficitUnits+breaks);log.penaltyChoices=log.penaltyChoices||[];log.penaltyDone=log.penaltyDone||[];while(log.penaltyChoices.length<units)log.penaltyChoices.push('push');while(log.penaltyDone.length<units)log.penaltyDone.push(false);$('#penaltyStatus').textContent=`${units} / 3 units`;$('#penaltyMath').textContent=`${deficitUnits} deficit + ${breaks} breaks`;
+ $('#penaltyList').innerHTML=units?Array.from({length:units},(_,i)=>`<div class="penalty-item"><span class="penalty-num">${i+1}</span><select data-action="penalty-choice" data-index="${i}" aria-label="Exercise for unit ${i+1}">${EXERCISES.map(([id,label])=>`<option value="${id}" ${log.penaltyChoices[i]===id?'selected':''}>${label}</option>`).join('')}</select><button class="done-btn ${log.penaltyDone[i]?'done':''}" data-action="penalty-done" data-index="${i}">${log.penaltyDone[i]?'✓ Done':'Mark done'}</button></div>`).join(''):'<div class="empty-state">No penalty units generated for this day. Keep going.</div>';
+ persist();}
+function renderProgress(){const k=$('#progressDate').value||selectedDate;const key=(k<START?START:k>END?END:k);$('#progressDate').value=key;const w=weekTotal(key),m=monthTotal(key);$('#weekRange').textContent=`Project Week ${w.index} · ${fmtShort(w.start)} – ${fmtShort(w.end)}`;$('#weekHours').innerHTML=`${w.hours.toFixed(1)}h <span class="muted" style="font-size:14px">/ ${WT}h</span>`;$('#weekBar').style.width=clamp(w.hours/WT*100,0,100)+'%';$('#weekRemaining').textContent=w.hours>=WT?`${(w.hours-WT).toFixed(1)}h above target`:`${(WT-w.hours).toFixed(1)}h remaining`;
+ $('#weekDailyBars').innerHTML=Array.from({length:7},(_,i)=>{const day=addDays(w.start,i),v=hoursFor(day);return `<div class="bar-row"><span>${new Date(fromKey(day)).toLocaleDateString('en-US',{weekday:'short'})}</span><div class="bar-track"><i style="width:${clamp(v/DT*100,0,100)}%"></i></div><b>${v.toFixed(1)}h</b></div>`}).join('');
+ $('#monthLabel').textContent=m.label;$('#monthHours').innerHTML=`${m.hours.toFixed(1)}h <span class="muted" style="font-size:14px">/ ${MT}h</span>`;$('#monthBar').style.width=clamp(m.hours/MT*100,0,100)+'%';$('#monthRemaining').textContent=m.hours>=MT?`${(m.hours-MT).toFixed(1)}h above target`:`${(MT-m.hours).toFixed(1)}h remaining`;
+ const weekCount=Math.ceil(dayDiff(m.start,m.end)+1);const monthWeeks=[];for(let d=0;d<weekCount;d+=7){let s=addDays(m.start,d),e=addDays(s,Math.min(6,weekCount-d-1)),v=0;for(let x=s;x<=e;x=addDays(x,1))v+=hoursFor(x);monthWeeks.push({s,e,v})}$('#monthDailyBars').innerHTML=monthWeeks.map((x,i)=>`<div class="bar-row"><span>Days ${i*7+1}–${Math.min(i*7+7,weekCount)}</span><div class="bar-track"><i style="width:${clamp(x.v/WT*100,0,100)}%"></i></div><b>${x.v.toFixed(1)}h</b></div>`).join('');
+ const all=allTotals(todayKey());const debt=debtInfo(todayKey()).balance;$('#totalStudy').textContent=all.hours.toFixed(1)+'h';$('#totalDeficit').textContent=fmtHours(debt);$('#prayerRate').textContent=all.days?Math.round(all.prayers/(all.days*5)*100)+'%':'0%';$('#totalBreaks').textContent=all.breaks;
+ const thisWeek=w.index;const trends=Array.from({length:8},(_,i)=>{const index=Math.max(1,thisWeek-7+i),s=addDays(START,(index-1)*7);if(s>END)return null;let v=0;for(let j=0;j<7&&addDays(s,j)<=END;j++)v+=hoursFor(addDays(s,j));return {index,v}}).filter(Boolean);$('#weeklyTrend').innerHTML=trends.map(x=>`<div class="bar-row"><span>Week ${x.index}</span><div class="bar-track"><i style="width:${clamp(x.v/WT*100,0,100)}%"></i></div><b>${x.v.toFixed(1)}h</b></div>`).join('')||'<div class="empty-state">Your trend will appear after the mission begins.</div>';
+}
+function fmtShort(k){return fromKey(k).toLocaleDateString('en-US',{day:'numeric',month:'short'})}
+function renderCalendar(){const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),first=new Date(y,m,1,12),days=new Date(y,m+1,0,12).getDate(),offset=first.getDay();$('#calendarTitle').textContent=monthName(y,m);let html=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="cal-weekday">${x}</div>`).join('');for(let i=0;i<offset;i++)html+='<div></div>';for(let day=1;day<=days;day++){const k=localKey(new Date(y,m,day,12)),h=hoursFor(k),cls=[k===selectedDate?'selected':'',h>=DT?'complete':h>0?'partial':''].filter(Boolean).join(' ');html+=`<button class="cal-day ${cls}" data-action="select-date" data-date="${k}"><span class="day-n">${day}</span><span class="day-h">${h?`${h.toFixed(1)}h`:'—'}</span></button>`}$('#calendarGrid').innerHTML=html;$('#calendarSelectedTitle').textContent=fmtDate(selectedDate);const log=data.logs[selectedDate]||blankLog(),h=hoursFor(selectedDate),d=debtInfo(selectedDate);$('#calendarSummary').textContent=`${fmtHours(h)} study · ${totalPrayerCount(selectedDate)}/5 prayers · ${breakCount(selectedDate)} discipline breaks · ${fmtHours(d.balance)} carried deficit.`}
+function startTimer(){if(window.rf27TodoRun()||window.rf27FocusOn()){notify('আগে অন্য timer বন্ধ করো।');return}if(data.activeSession){notify('A session is already active.');return}data.activeSession={segments:[],resumedAt:Date.now()};persist();renderTimer();notify('Study session started.')}
+function pauseTimer(){const s=data.activeSession;if(!s||!s.resumedAt)return;s.segments.push([s.resumedAt,Date.now()]);s.resumedAt=null;persist();renderTimer();notify('Session paused.')}
+function resumeTimer(){if(window.rf27TodoRun()||window.rf27FocusOn())return notify('আগে অন্য timer বন্ধ করো।');const s=data.activeSession;if(!s||s.resumedAt)return;s.resumedAt=Date.now();persist();renderTimer();notify('Session resumed.')}
+function distributeSession(s){const segments=(s.segments||[]).slice();if(s.resumedAt)segments.push([s.resumedAt,Date.now()]);let added=0;for(const [start,end] of segments){let cursor=start;while(cursor<end){const d=new Date(cursor),key=localKey(d),midnight=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime(),stop=Math.min(end,midnight);if(key>=START&&key<=END){logFor(key).sessionMs+=Math.max(0,stop-cursor);added+=stop-cursor}cursor=stop}}return added}
+function finishTimer(){const s=data.activeSession;if(!s){notify('No active session.');return}const ms=distributeSession(s);data.activeSession=null;persist();renderToday();notify(ms?`Saved ${fmtHours(ms/3600000)} of study time.`:'No project time was recorded.')}
+function saveHours(){const h=Number($('#manualH').value||0),m=Number($('#manualM').value||0);if(!Number.isFinite(h)||!Number.isFinite(m)||h<0||h>24||m<0||m>59||!Number.isInteger(h)||!Number.isInteger(m)){notify('Enter valid hours (0–24) and minutes (0–59).');return}const log=selectedLog();log.manualMinutes=h*60+m;persist();renderToday();notify('Manual study time saved.')}
+function recordBreak(){const log=selectedLog();if(log.breaks.length>=20){notify('Break log limit reached for one day.');return}log.breaks.push({at:Date.now()});persist();renderToday();notify('Discipline break recorded. Return to the mission.')}
+function undoBreak(){const log=selectedLog();if(!log.breaks.length)return;log.breaks.pop();persist();renderToday();notify('Last break record removed.')}
+function exportBackup(){const blob=new Blob([JSON.stringify({app:'Rihlatul Falah 27',version:1,exportedAt:new Date().toISOString(),data,rules:getRules(),extra:read('rf27-extra')},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`rihlatul-falah-27-backup-${todayKey()}.json`;a.click();URL.revokeObjectURL(url);notify('Backup exported.')}
+function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const p=JSON.parse(reader.result);const d=p.data||p;if(!d||d.version!==1||typeof d.logs!=='object')throw new Error('Invalid backup');data={version:1,logs:d.logs||{},activeSession:d.activeSession||null,act:d.act||null};persist();if(Array.isArray(p.rules))setRules(p.rules);if(p.extra){localStorage.setItem('rf27-extra',p.extra);setTimeout(()=>location.reload(),800)}renderToday();renderProgress();renderCalendar();notify('Backup restored successfully.')}catch(e){notify('That file is not a valid Rihlatul Falah backup.')}};reader.readAsText(file)}
+function resetAll(){if(!confirm('Reset every Rihlatul Falah 27 record on this browser? This cannot be undone. Export a backup first if you may need it.'))return;data={version:1,logs:{},activeSession:null};persist();try{localStorage.removeItem(rulesKey());localStorage.removeItem('rf27-extra');setTimeout(()=>location.reload(),800)}catch(e){}renderRules();renderToday();renderProgress();renderCalendar();notify('All local records have been reset.')}
+function action(el){const a=el.dataset.action;if(!a)return;switch(a){case'timer-start':startTimer();break;case'timer-pause':pauseTimer();break;case'timer-resume':resumeTimer();break;case'timer-finish':finishTimer();break;case'save-hours':saveHours();break;case'toggle-prayer':{const l=selectedLog(),p=el.dataset.prayer;l.prayers[p]=!l.prayers[p];persist();renderToday();break}case'record-break':recordBreak();break;case'undo-break':undoBreak();break;case'penalty-done':{const l=selectedLog(),i=Number(el.dataset.index);l.penaltyDone[i]=!l.penaltyDone[i];persist();renderPenalty(l,debtInfo(selectedDate));break}case'save-note':{selectedLog().note=$('#dailyNote').value;persist();notify('Reflection saved.');break}case'month-prev':calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()-1,1,12);renderCalendar();break;case'month-next':calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+1,1,12);renderCalendar();break;case'select-date':if(ensureDate(el.dataset.date)){renderCalendar()}break;case'open-selected':setView('today');break;case'export':exportBackup();break;case'import':$('#importFile').click();break;case'reset':resetAll();break}}
+document.addEventListener('click',e=>{const view=e.target.closest('[data-view]');if(view){setView(view.dataset.view);return}const el=e.target.closest('[data-action]');if(el)action(el)});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='datePicker'){ensureDate(el.value)}else if(el.id==='progressDate'){renderProgress()}else if(el.id==='importFile'&&el.files&&el.files[0]){importBackup(el.files[0]);el.value=''}else if(el.matches('[data-action="penalty-choice"]')){const i=Number(el.dataset.index),l=selectedLog();l.penaltyChoices[i]=el.value;persist()} });
+$('#datePicker').addEventListener('keydown',e=>e.stopPropagation());$('#progressDate').addEventListener('keydown',e=>e.stopPropagation());
+function init(){if(selectedDate>END)selectedDate=END;$('#datePicker').value=selectedDate;$('#progressDate').value=selectedDate;renderToday();renderProgress();renderCalendar();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});setInterval(()=>{const s=data.activeSession;if(s&&s.resumedAt){const el=$('#timerValue');if(el)el.textContent=fmtClock(sessionElapsed(s))}},1000)}
+function tickLaunch(){const now=Date.now(),left=TEST?0:Date.parse('2027-01-01T00:00:00+06:00')-now;$('#bdClock').textContent=new Date(now).toLocaleTimeString('en-US',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit',second:'2-digit'});if(left>0){const t=Math.ceil(left/1000),p=n=>String(n).padStart(2,'0');$('#launchLabel').textContent='Launch in';$('#launchCount').textContent=`${Math.floor(t/86400)}d ${p(Math.floor(t/3600)%24)}h ${p(Math.floor(t/60)%60)}m ${p(t%60)}s`}else{$('#launchLabel').textContent='Launched';$('#launchCount').textContent=TEST?'TEST MODE':'1 January 2027 · 12:00 AM'}}
+$('#targetFoot').textContent=`Target: ${DT} hours`;
+if(CFG.primary)$('#goalPrimary').textContent=CFG.primary;
+if(CFG.ultimate)$('#goalUltimate').textContent=CFG.ultimate;
+
+const TOPICS=[
+ ['The foundation',/foundation|why|goal|dream|niyyah|লক্ষ্য|স্বপ্ন|ভিত্তি|নিয়ত|উদ্দেশ্য/i],
+ ['Targets',/target|weekly|monthly|hours?|টার্গেট|ঘণ্টা|ঘন্টা|সাপ্তাহিক|মাসিক/i],
+ ['Daily obligations',/prayer|salah|namaz|fajr|quran|নামাজ|নামায|সালাত|ফজর|যোহর|আসর|মাগরিব|এশা|কুরআন|কোরআন|দোয়া/i],
+ ['Self-discipline',/discipline|distract|phone|mobile|facebook|youtube|game|habit|ফোন|মোবাইল|ফেসবুক|ইউটিউব|গেম|অভ্যাস|শৃঙ্খলা|আড্ডা/i],
+ ['Carry-forward',/carry|deficit|shortfall|sleep|health|বাকি|ঘাটতি|পুষিয়ে|ঘুম|স্বাস্থ্য/i],
+ ['Penalty',/penalty|punish|push.?up|squat|plank|lunge|শাস্তি|জরিমানা|পেনাল্টি|পুশ/i],
+ ['Tracking',/track|record|log|review|report|হিসাব|রেকর্ড|রিভিউ|ট্র্যাক/i],
+ ['Non-negotiables',/never|no excuse|surrender|must|কখনো|কখনও|অজুহাত|অবশ্যই|হাল ছাড়/i]];
+// more specific topics are tried first, so "fajr" or "phone" wins over "hours"
+const ORDER=[5,2,3,4,6,1,7,0];
+const rulesKey=()=>'rf27-rules:'+(read('rf27-access')||'guest');
+function getRules(){let r;try{r=JSON.parse(read(rulesKey()))}catch(e){}return TOPICS.map((t,i)=>Array.isArray(r&&r[i])?r[i]:[])}
+function setRules(r){try{localStorage.setItem(rulesKey(),JSON.stringify(r))}catch(e){notify('Could not save. Browser storage may be full.')}renderRules()}
+function sortRule(line){
+ let t=line.trim().replace(/^[•*\-–]\s*/,'').replace(/^0?[1-8][.):]\s*/,'');
+ const named=TOPICS.findIndex(([n])=>t.toLowerCase().startsWith(n.toLowerCase()+':'));
+ if(named>=0)return [named,t.slice(TOPICS[named][0].length+1).trim()];
+ const hit=ORDER.find(i=>TOPICS[i][1].test(t));
+ return [hit===undefined?7:hit,t];
+}
+function addRules(lines,choice){const r=getRules();let n=0;lines.forEach(line=>{let [i,t]=sortRule(line);if(choice!=='auto')i=Number(choice);if(t&&!r[i].includes(t)){r[i].push(t);n++}});setRules(r);return n}
+function renderRules(){const root=$('#ruleList'),r=getRules();root.textContent='';
+ TOPICS.forEach(([name],i)=>{const box=document.createElement('div');box.className='rule';box.innerHTML=`<div class="rule-n">0${i+1}</div><div><h4>${name}</h4></div>`;
+  r[i].forEach((text,j)=>{const row=document.createElement('div');row.className='rule-item';const p=document.createElement('p'),x=document.createElement('button');p.textContent=text;x.className='todo-del';x.textContent='×';x.setAttribute('aria-label','মুছে ফেলো');
+   x.onclick=()=>{if(!confirm('এই নিয়মটি মুছবে?'))return;const all=getRules();all[i].splice(j,1);setRules(all)};row.append(p,x);box.lastElementChild.append(row)});
+  root.append(box)})}
+$('#ruleTopic').innerHTML='<option value="auto">অটো: লেখা দেখে বক্স বাছাই</option>'+TOPICS.map(([n],i)=>`<option value="${i}">0${i+1} · ${n}</option>`).join('');
+$('#ruleAdd').addEventListener('click',()=>{const lines=$('#ruleText').value.split(/\n|।/).filter(x=>x.trim());if(!lines.length)return notify('আগে নিয়ম লেখো।');const n=addRules(lines,$('#ruleTopic').value);$('#ruleText').value='';$('#ruleTopic').value='auto';notify(n?`${n}টি নিয়ম যোগ হয়েছে।`:'এই নিয়ম আগে থেকেই আছে।')});
+$('#ruleSuggest').addEventListener('click',()=>{if(!confirm('তোমার টার্গেট অনুযায়ী কিছু নিয়ম যোগ করবো?'))return;addRules([`Targets: প্রতিদিন ${DT} ঘণ্টা, সপ্তাহে ${WT} ঘণ্টা, মাসে ${MT} ঘণ্টা পড়বো।`,'Daily obligations: পাঁচ ওয়াক্ত নামাজ আদায় করবো।','Self-discipline: পড়ার সময় ফোন দূরে রাখবো।','Carry-forward: বাকি পড়া পুষিয়ে নেবো, তবে কমপক্ষে ৭ ঘণ্টা ঘুমাবো।','Tracking: রাতে দিনের হিসাব লিখবো।'],'auto')});
+window.addEventListener('rf27-user',renderRules);
+// today's study minutes, read by the account script for the admin leaderboard
+window.rf27Day=()=>({hours:hoursFor(todayKey()),target:DT,prayers:totalPrayerCount(todayKey()),todos:todos(todayKey())});
+window.rf27TodoRun=()=>false;
+window.rf27Session=()=>false;
+window.rf27AddStudy=(ms,end=Date.now())=>{addSpan('focus',end-ms,end);persist();renderToday()};
+window.rf27Study=()=>{const d=window.rf27Dash();return {day:todayKey(),min:Math.min(1440,Math.floor(d.total/60000))}};
+function splitDays(a,b,fn){while(a<b){const d=new Date(a),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime(),e=Math.min(b,m);fn(localKey(d),a,e);a=e}}
+function addSpan(k,a,b){splitDays(a,b,(day,x,y)=>{const l=logFor(day);l.act=l.act||{};l.act[k]=(l.act[k]||0)+y-x;if(k!=='mobile'&&k!=='sleep')l.sessionMs+=y-x;(l.hist=l.hist||[]).push({k,a:x,b:y})})}
+function stopAct(){const c=data.act;if(!c)return;data.act=null;addSpan(c.k,c.since,Date.now());persist();renderToday()}
+const runningTodo=()=>{for(const l of Object.values(data.logs))for(const t of l.todos||[])if(t.run)return t};
+window.rf27StopAct=()=>{stopAct();const t=runningTodo();if(t){stop(t);persist();renderTodos()}};
+window.rf27Toggle=k=>{const same=data.act&&data.act.k===k;window.rf27StopFocus();window.rf27StopAct();if(!same){data.act={k,since:Date.now()};persist()}renderToday()};
+window.rf27Dash=()=>{const day=todayKey(),l=data.logs[day]||{},act={...(l.act||{})},now=Date.now();let total=hoursFor(day)*3600000,cur=null;
+ const live=(k,a,b,label)=>{cur={k,ms:b-a,label};splitDays(a,b,(d,x,y)=>{if(d!==day)return;act[k]=(act[k]||0)+y-x;if(k!=='mobile'&&k!=='sleep')total+=y-x})};
+ const t=runningTodo(),f=window.rf27FocusStart&&window.rf27FocusStart();
+ if(data.act)live(data.act.k,data.act.since,now);else if(t){const d=spent(t)-t.ms,e=Math.min(now,t.run+d);live('todo',e-d,e,t.text)}else if(f)live('focus',f,now);
+ return {cur,act,total,hist:l.hist||[]}};
+// old Start-session timer becomes Self Study
+if(data.activeSession){const s=data.activeSession;(s.segments||[]).forEach(([a,b])=>addSpan('self',a,b));if(s.resumedAt)data.act={k:'self',since:s.resumedAt};data.activeSession=null;persist()}
+// new day at 12:00 AM
+let curDay=todayKey();setInterval(()=>{const k=todayKey();if(k===curDay)return;const follow=selectedDate===curDay||(curDay<START&&selectedDate===START);curDay=k;if(follow&&k>=START&&k<=END){selectedDate=k;calendarCursor=fromKey(k);$('#progressDate').value=k;renderTodos()}renderToday();renderProgress();renderCalendar()},1000);
+renderRules();
+init();
+tickLaunch();setInterval(tickLaunch,1000);
+})();
+</script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),K='rf27-extra';
+let x={};try{x=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+for(const [k,d] of [['ex',[]],['tg',[]],['hb',['কুরআন তিলাওয়াত','সময়মতো ঘুম','পানি পান']],['hd',{}],['rt',[]],['fc',{}],['got',{}]])x[k]=x[k]||d;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(x))}catch(e){}};
+const key=(d=new Date())=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const el=(t,txt,fn,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(fn)e.onclick=fn;if(c)e.className=c;return e};
+const row=(...a)=>{const r=el('div',null,null,'xr');r.append(...a);return r};
+const del=(a,i)=>el('button','×',()=>{if(confirm('মুছবে?')){a.splice(i,1);save();draw()}},'btn btn-red');
+function award(id,name){const k=id+'|'+key();if(x.got[k])return;x.got[k]=name;save();alert('🎁 অভিনন্দন! নতুন অর্জন: '+name)}
+function draw(){
+ const day=key(),d=window.rf27Day(),done=x.hd[day]||[];
+ const td=d.todos,hn=x.hb.filter(h=>done.includes(h)).length,sc=Math.round(50*Math.min(1,d.hours/d.target)+30*d.prayers/5+(x.hb.length?20*hn/x.hb.length:0));
+ $('xFeed').style.whiteSpace='pre-line';$('xFeed').textContent=[`আজকের score: ${sc}/100 ${sc>=80?'🌟 চমৎকার':sc>=50?'👍 ভালো চলছে':'🌱 শুরু করো'}`,`📚 পড়া ${d.hours.toFixed(1)}/${d.target} ঘণ্টা`+(d.hours<d.target?`, বাকি ${(d.target-d.hours).toFixed(1)}`:' ✓'),`🕌 নামাজ ${d.prayers}/5 · 🌱 অভ্যাস ${hn}/${x.hb.length} · ✅ কাজ ${td.filter(t=>t.done).length}/${td.length}`,'👉 পরের কাজ: '+(td.find(t=>!t.done)?.text||(d.hours<d.target?'২৫ মিনিটের একটা Focus দাও':'আজকের পড়া revise করো'))].join('\n');
+ $('xEl').replaceChildren(...x.ex.map((e,i)=>{const m=Math.floor((new Date(e.d)-Date.now())/60000);return row(el('span',e.n+' — '+(m<0?'সময় পার হয়েছে':`${Math.floor(m/1440)} দিন ${Math.floor(m/60)%24} ঘণ্টা ${m%60} মিনিট বাকি`)+(m>=0&&m<4320?' ⚠️':'')),del(x.ex,i))}));
+ for(const [box,state] of [['xTo',false],['xTd',true]])$(box).replaceChildren(...x.tg.map((t,i)=>[t,i]).filter(([t])=>!!t.ok===state).map(([t,i])=>row(el('button',t.ok?'✓':'○',()=>{t.ok=!t.ok;save();if(t.ok)award('tg'+t.id,'Target পূরণ: '+t.n);draw()},'btn btn-soft'),el('span',`${t.k}: ${t.n}`),del(x.tg,i))));
+ $('xHl').replaceChildren(...x.hb.map((h,i)=>{let w=0;for(let n=0;n<7;n++)if((x.hd[key(new Date(Date.now()-n*864e5))]||[]).includes(h))w++;const on=done.includes(h);return row(el('button',on?'✓':'○',()=>{x.hd[day]=on?done.filter(v=>v!==h):[...done,h];save();draw()},'btn btn-teal'),el('span',`${h} (৭ দিনে ${w})`),del(x.hb,i))}));
+ $('xRl').replaceChildren(...x.rt.map(r=>{const i=el('input');i.type='number';i.min=0;i.max=100;i.placeholder='নম্বর /100';i.value=r.m??'';i.onchange=()=>{const v=i.value===''?null:Math.min(100,Math.max(0,+i.value));r.m=v;save();if(v>=80)award('ex'+r.d,'Exam-এ '+v);draw()};return row(el('span',`${r.d}: ${r.t}`+(r.m==null?'':r.m>=80?' · চমৎকার ⭐':r.m>=50?' · ভালো, আরেকবার revise করো':' · আবার পড়ে পরীক্ষা দাও')),i)}));
+ $('xG').replaceChildren(...Object.entries(x.got).reverse().map(([k,n])=>el('p',`🏅 ${n} — ${k.split('|')[1]}`)));
+ if(!$('xG').children.length)$('xG').textContent='Target পূরণ করলে এখানে gift জমবে।';
+}
+$('xEa').onclick=()=>{const n=$('xEn').value.trim(),d=$('xEd').value;if(!n||!d)return alert('নাম আর তারিখ দাও');x.ex.push({n,d});x.ex.sort((a,b)=>a.d.localeCompare(b.d));$('xEn').value='';save();draw()};
+$('xTa').onclick=()=>{const n=$('xTn').value.trim();if(!n)return;x.tg.push({id:Date.now(),k:$('xTk').value,n});$('xTn').value='';save();draw()};
+$('xHa').onclick=()=>{const n=$('xHn').value.trim();if(!n||x.hb.includes(n))return;x.hb.push(n);$('xHn').value='';save();draw()};
+$('xRa').onclick=()=>{const subs=$('xRs').value.split('\n').map(l=>{const [s,...c]=l.split(':');return (c.join(':').split(',').map(v=>v.trim()).filter(Boolean)).map(v=>s.trim()+' — '+v)}).filter(a=>a.length);const all=[];for(let i=0;subs.some(a=>a[i]);i++)subs.forEach(a=>a[i]&&all.push(a[i]));const n=Math.min(30,Math.max(1,+$('xRn').value||7));if(!all.length)return alert('বিষয়: অধ্যায় — এভাবে লেখো');if(x.rt.length&&!confirm('পুরোনো routine বদলাবে?'))return;const days=Math.min(n,all.length);x.rt=Array.from({length:days},(_,i)=>({d:key(new Date(Date.now()+(i+1)*864e5)),t:all.filter((_,j)=>j%days===i).join(', ')}));save();draw()};
+let audio;const beep=()=>{try{const o=audio.createOscillator();o.connect(audio.destination);o.start();o.stop(audio.currentTime+.8)}catch(e){}};
+let len=25,f=null;
+const clock=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const show=()=>{$('xFt').textContent=clock(f?Math.max(0,Math.ceil((f.end-Date.now())/1000)):len*60);$('xFs').textContent=(f?(f.rest?'বিরতি নাও ☕':'মন দিয়ে পড়ো'):'প্রস্তুত')+` · আজ মোট focus ${x.fc[key()]||0} মিনিট`};
+const stop=()=>{if(f&&!f.rest){const m=Math.floor((f.len*60-(f.end-Date.now())/1000)/60);if(m>0){x.fc[key()]=(x.fc[key()]||0)+m;save();window.rf27AddStudy(m*60000,Math.min(Date.now(),f.end))}}f=null;show()};
+window.rf27FocusOn=()=>!!(f&&!f.rest);
+window.rf27StopFocus=()=>{if(f)stop()};
+window.rf27FocusStart=()=>f&&!f.rest?f.end-f.len*60000:0;
+for(const m of [25,30,45,50])$('xFp').append(el('button',m+' মি.',()=>{len=m;stop()},'btn btn-soft'));
+$('xFgo').onclick=()=>{window.rf27StopAct();stop();const c=+$('xFc').value;if(c>=1&&c<=180)len=Math.round(c);try{audio=audio||new AudioContext();audio.resume()}catch(e){}f={end:Date.now()+len*60000,len};show()};
+$('xFx').onclick=stop;
+setInterval(()=>{if(!f)return;if(Date.now()>=f.end){beep();if(f.rest){f={end:Date.now()+f.len*60000,len:f.len}}else{const k=key();x.fc[k]=(x.fc[k]||0)+f.len;save();window.rf27AddStudy(f.len*60000,f.end);if(x.fc[k]>=100)award('fc','১০০ মিনিট Focus');f={end:Date.now()+5*60000,len:f.len,rest:1}}draw()}show()},1000);
+let rx;const relax=fn=>{clearInterval(rx);$('xM').replaceChildren();let t=0;const go=()=>fn(t++);go();rx=setInterval(go,1000)};
+$('xBr').onclick=()=>relax(t=>{const s=t%14;$('xRx').textContent=t>=70?'শেষ 🌿':s<4?'শ্বাস নাও 🌬️':s<8?'ধরে রাখো':'ছাড়ো';if(t>=70)clearInterval(rx)});
+$('xEye').onclick=()=>relax(t=>{$('xRx').textContent=t<20?`দূরে তাকাও 👀 ${20-t}`:'শেষ 🌿';if(t>=20)clearInterval(rx)});
+$('xMg').onclick=()=>{clearInterval(rx);$('xRx').textContent='জোড়া মিলাও';let open=[];const a=[...'🌸🌙⭐🍃🐟🍎🌊☀'].flatMap(v=>[v,v]).sort(()=>Math.random()-.5);$('xM').replaceChildren(...a.map(v=>{const b=el('button','?',()=>{if(open.length>1||b.textContent!=='?')return;b.textContent=v;open.push(b);if(open.length===2)setTimeout(()=>{if(open[0].textContent!==open[1].textContent)open.forEach(o=>o.textContent='?');open=[]},700)},'btn btn-soft');return b}))};
+const Q=['ছোট পদক্ষেপও পদক্ষেপ।','আজকের পড়া আজই, অল্প হলেও।','ক্লান্ত হলে থামো, তারপর আবার শুরু করো।','নিয়মিত থাকাই আসল শক্তি।'];
+$('xQ').textContent='🏞️ '+Q[new Date().getDate()%Q.length];
+function check(){const d=window.rf27Day(),done=x.hd[key()]||[];if(d.prayers===5)award('pr','৫ ওয়াক্ত নামাজ 🕌');if(d.hours>=d.target)award('st','দৈনিক পড়ার target 📚');if(x.hb.length&&x.hb.every(h=>done.includes(h)))award('hb','সব ভালো অভ্যাস 🌱')}
+setInterval(()=>{if(!document.body.classList.contains('locked')){check();if(!document.activeElement.closest('input,textarea'))draw()}},5000);
+
+draw();show();
+})();
+</script>
+<style>.xr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.xr span{flex:1;font-size:13px}.xr input,.xr select{padding:9px;border:1px solid var(--line);border-radius:10px;min-width:0;max-width:100%}.mobile-bottom{grid-template-columns:repeat(5,1fr)!important}</style>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),q=s=>document.querySelector(s),card=i=>$(i).closest('.card');
+const el=(t,txt,fn,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(fn)e.onclick=fn;if(c)e.className=c;return e};
+const main=q('.shell main'),view=id=>$('view-'+id)||main.appendChild(Object.assign(el('section',null,null,'view'),{id:'view-'+id}));
+const today=view('today'),study=card('timerValue'),grid=today.querySelector('.main-grid'),head=t=>el('h3',t,null,'card-title');
+const fo=card('xFt');fo.querySelector('h3').textContent='🎯 Focus Mode (Study tracker-এ যোগ হয়)';fo.className='focusin';study.append(fo);
+const fb=card('xFeed');
+today.append(card('datePicker'),study,card('todoList'),card('prayerGrid'),fb,today.querySelector('.overview'),card('penaltyList'),card('breakList'),card('dailyNote'),today.querySelector('.commitment'));grid.remove();
+view('plan').append(card('xEl'),card('xTo'),card('xRl'),card('xHl'));
+view('awards').append(card('xG'));
+const rc=card('xBr');$('xMg').remove();view('relax').append(rc);$('view-more').remove();
+let rx,ac,noise;
+const run=(fn)=>{clearInterval(rx);let t=0;const go=()=>fn(t++);go();rx=setInterval(go,1000)};
+const breathe=p=>run(t=>{const len=p.reduce((a,b)=>a+b[1],0);let s=t%len,i=0;while(s>=p[i][1])s-=p[i++][1];$('xRx').textContent=t>=len*5?'শেষ 🌿':`${p[i][0]} ${p[i][1]-s}`;if(t>=len*5)clearInterval(rx)});
+const steps=(a,sec)=>run(t=>{const i=Math.floor(t/sec);$('xRx').textContent=a[i]||'শেষ 🌿';if(!a[i])clearInterval(rx)});
+const stopNoise=()=>{if(noise){noise.stop();noise=null}};
+const sound=f=>{stopNoise();ac=ac||new AudioContext();ac.resume();const b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;noise=ac.createBufferSource();noise.buffer=b;noise.loop=true;const lp=ac.createBiquadFilter(),g=ac.createGain();lp.frequency.value=f;g.gain.value=.12;noise.connect(lp).connect(g).connect(ac.destination);noise.start()};
+const more=el('div',null,null,'xr');
+for(const [n,f] of [['🟦 Box breathing',()=>breathe([['শ্বাস নাও',4],['ধরো',4],['ছাড়ো',4],['থামো',4]])],['😴 4-7-8',()=>breathe([['শ্বাস নাও',4],['ধরো',7],['ছাড়ো',8]])],['🤸 Stretch',()=>steps(['ঘাড় আস্তে ডানে-বামে','কাঁধ ঘোরাও','দুই হাত উপরে টানো','কবজি ঘোরাও','দাঁড়িয়ে একটু হাঁটো'],20)],['🖐️ 5-4-3-2-1',()=>steps(['৫টি জিনিস দেখো','৪টি জিনিস ছুঁয়ে দেখো','৩টি শব্দ শোনো','২টি গন্ধ খেয়াল করো','১টি ভালো কথা মনে করো'],15)],['🌧️ বৃষ্টির মতো শব্দ',()=>sound(1500)],['🌊 গভীর শব্দ',()=>sound(400)],['⏹️ বন্ধ',()=>{clearInterval(rx);stopNoise();$('xRx').textContent=''}]])more.append(el('button',n,f,'btn btn-soft'));
+rc.append(more);
+// games: levels are generated on the fly, harder each time
+let L={};try{L=JSON.parse(localStorage.getItem('rf27-games'))||{}}catch(e){}
+const gv=view('games'),menu=el('div',null,null,'card'),stage=el('div',null,null,'card');gv.append(menu,stage);
+let run_=0;const rnd=n=>Math.floor(Math.random()*n);
+const lv=k=>L[k]||1,win=k=>{L[k]=lv(k)+1;localStorage.setItem('rf27-games',JSON.stringify(L));list();play(k,'✅ দারুণ! পরের level')};
+const G={mem:['🧠','Memory Match'],math:['➗','Math Sprint'],seq:['🎨','Color Sequence'],odd:['🔍','Odd One Out']};
+function list(){menu.replaceChildren(head('🎮 Game Zone'),...Object.entries(G).map(([k,[i,n]])=>el('button',`${i} ${n} · Level ${lv(k)}`,()=>play(k),'gbtn g-'+k)))}
+function play(k,msg=''){
+ const my=++run_,l=lv(k),info=el('p',msg),box=el('div',null,null,'gbox');stage.replaceChildren(head(`${G[k].join(' ')} · Level ${l}`),info,box);
+ const retry=t=>{info.textContent=t;box.replaceChildren(el('button','আবার খেলো',()=>play(k),'btn btn-primary'))};
+ if(k==='mem'){const n=Math.min(12,l+2),a=[...'🌸🌙⭐🍃🐟🍎🌊🔥🦋🍉🎈🌵'].slice(0,n).flatMap(v=>[v,v]).sort(()=>Math.random()-.5);let open=[],left=n;for(const v of a){const b=el('button','?',()=>{if(open.length>1||b.textContent!=='?')return;b.textContent=v;open.push(b);if(open.length<2)return;setTimeout(()=>{if(my!==run_)return;if(open[0].textContent===open[1].textContent){if(!--left)win(k)}else open.forEach(o=>o.textContent='?');open=[]},600)});box.append(b)}}
+ if(k==='math'){let done=0;const ask=()=>{const max=5+l*5,x=1+rnd(max),y=1+rnd(max),m=l>3&&rnd(2),r=m?x*y:x+y;info.textContent=`${done+1}/5:  ${x} ${m?'×':'+'} ${y} = ?`;const o=new Set([r]);while(o.size<4)o.add(Math.max(0,r+rnd(11)-5));box.replaceChildren(...[...o].sort(()=>Math.random()-.5).map(v=>el('button',v,()=>v===r?(++done===5?win(k):ask()):retry('ভুল! ঠিক উত্তর '+r))))};ask()}
+ if(k==='seq'){const C=['🔴','🟢','🔵','🟡'],s=Array.from({length:l+2},()=>rnd(4));let p=0,ready=false;box.append(...C.map((c,i)=>el('button',c,()=>{if(!ready)return;if(i!==s[p])return retry('ভুল ক্রম!');if(++p===s.length)win(k)})));s.forEach((v,i)=>setTimeout(()=>{if(my===run_)info.textContent='মনে রাখো: '+C[v]+' ('+(i+1)+')'},900*(i+1)));setTimeout(()=>{if(my===run_){ready=true;info.textContent='এখন একই ক্রমে চাপো'}},900*(s.length+2))}
+ if(G[k][2])G[k][2]({l,info,box,retry,win:()=>{if(my===run_)win(k)},alive:()=>my===run_});
+ if(k==='odd'){const P=[['😀','😃'],['🌕','🌝'],['🐱','🐯'],['🍊','🍑'],['О','Ө']],[a,b]=P[rnd(P.length)],n=Math.min(36,9+l*3),t=rnd(n);info.textContent='আলাদাটা খুঁজে বের করো';for(let i=0;i<n;i++)box.append(el('button',i===t?b:a,()=>i===t?win(k):retry('এটা না!')))}
+}
+// new games
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const cols=(b,n)=>b.style.gridTemplateColumns=`repeat(${n},1fr)`;
+const later=(c,ms,fn)=>setTimeout(()=>{if(c.alive())fn()},ms);
+Object.assign(G,{
+rev:['🔁','উল্টো স্মৃতি',c=>{const s=Array.from({length:Math.min(9,c.l+2)},()=>1+rnd(9));let p=0;c.info.textContent='মনে রাখো: '+s.join(' ');later(c,1200+s.length*600,()=>{c.info.textContent='এবার উল্টো দিক থেকে চাপো';s.reverse();cols(c.box,3);for(let i=1;i<10;i++)c.box.append(el('button',i,()=>{if(i!==s[p])return c.retry('ভুল!');if(++p===s.length)c.win()}))})}],
+ink:['🖍️','রঙের ফাঁদ',c=>{const C=[['লাল','#d11'],['সবুজ','#170'],['নীল','#15c'],['বেগুনি','#80b']];let done=0;const need=4+c.l;const ask=()=>{const w=rnd(4),k=(w+1+rnd(3))%4;const t=el('button',C[w][0],null,'btn');t.style.cssText=`grid-column:1/-1;background:#fff;color:${C[k][1]};font-size:34px`;c.info.textContent=`লেখা নয়, কালির রঙ বাছো (${done}/${need})`;c.box.replaceChildren(t,...shuffle([0,1,2,3]).map(i=>el('button',C[i][0],()=>i===k?(++done===need?c.win():ask()):c.retry('ফাঁদে পড়েছ!'))))};ask()}],
+lamp:['💡','বাতি নেভাও',c=>{const N=c.l<4?3:4,a=Array(N*N).fill(0);cols(c.box,N);const hit=i=>[i,i-N,i+N,i%N?i-1:-1,i%N<N-1?i+1:-1].forEach(j=>{if(j>=0&&j<N*N)a[j]^=1});for(let i=0;i<c.l+1;i++)hit(rnd(N*N));if(!a.includes(1))hit(0);c.info.textContent='সব বাতি নেভাও। চাপলে পাশেরগুলোও বদলায়।';const draw=()=>c.box.replaceChildren(...a.map((v,i)=>el('button',v?'💡':'⚫',()=>{hit(i);if(!a.includes(1))return c.win();draw()})));draw()}],
+ladder:['🪜','সংখ্যা সিঁড়ি',c=>{const k=Math.min(24,c.l+5),v=shuffle(Array.from({length:99},(_,i)=>i+1)).slice(0,k),s=[...v].sort((a,b)=>a-b);let p=0;c.info.textContent='ছোট থেকে বড় চাপো। প্রথম চাপের পর level ৩ থেকে সংখ্যা লুকাবে।';v.forEach(n=>{const b=el('button',n,()=>{if(n!==s[p])return c.retry('ভুল ধাপ!');b.textContent='✓';if(!p&&c.l>2)c.box.querySelectorAll('button').forEach(x=>{if(x!==b)x.textContent='?'});if(++p===k)c.win()});c.box.append(b)})}],
+path:['👣','অদৃশ্য পথ',c=>{const path=[rnd(5)];while(path.length<Math.min(14,c.l+3)){const i=path.at(-1),o=[i-5,i+5,i%5?i-1:-1,i%5<4?i+1:-1].filter(j=>j>=0&&j<25&&!path.includes(j));if(!o.length)break;path.push(o[rnd(o.length)])}cols(c.box,5);const cells=Array.from({length:25},(_,i)=>el('button','·'));c.box.append(...cells);let p=0;c.info.textContent='বিড়ালের পথটা দেখো';path.forEach((i,k)=>later(c,500*(k+1),()=>cells[i].textContent='🐾'));later(c,500*path.length+1200,()=>{c.info.textContent='একই পথে হাঁটো';cells.forEach((b,i)=>{b.textContent='·';b.onclick=()=>{if(i!==path[p])return c.retry('পথ হারিয়েছ!');b.textContent='🐾';if(++p===path.length)c.win()}})})}],
+cup:['🐟','মাছ কোথায়',c=>{const k=c.l<4?3:4;let pos=rnd(k),ready=false;cols(c.box,k);const b=Array.from({length:k},(_,i)=>el('button',i===pos?'🐟':'🥣',()=>{if(ready){if(i===pos)c.win();else c.retry('এখানে নেই!')}}));c.box.append(...b);c.info.textContent='মাছটার দিকে নজর রাখো';const gap=Math.max(280,800-c.l*60),sw=c.l+3;later(c,1200,()=>{b[pos].textContent='🥣';for(let s=0;s<sw;s++)later(c,gap*s,()=>{const x=rnd(k),y=(x+1+rnd(k-1))%k;for(const j of [x,y]){b[j].textContent='🔄'}if(pos===x)pos=y;else if(pos===y)pos=x;later(c,gap*.6,()=>{b[x].textContent=b[y].textContent='🥣'})});later(c,gap*sw+200,()=>{ready=true;c.info.textContent='মাছ কোন বাটিতে?'})})}],
+sum:['🎯','লক্ষ্য যোগফল',c=>{const n=Math.min(12,6+c.l),v=Array.from({length:n},()=>1+rnd(8+c.l*2)),need=Math.min(5,2+Math.floor(c.l/2)),goal=shuffle(v).slice(0,need).reduce((a,b)=>a+b,0);let sel=0;c.info.textContent=`যোগফল ${goal} বানাও`;v.forEach(x=>{let on=false;const b=el('button',x,()=>{on=!on;sel+=on?x:-x;b.style.background=on?'#ffd166':'';c.info.textContent=`লক্ষ্য ${goal} · এখন ${sel}`;if(sel===goal)c.win()});c.box.append(b)})}],
+word:['🔤','শব্দ জট',c=>{const W=['বই','কলম','পড়া','আকাশ','নদী','সকাল','বিড়াল','পরীক্ষা','অধ্যায়','সাফল্য','বিজ্ঞান','অধ্যবসায়'],w=W[Math.min(W.length-1,c.l-1+rnd(3))],parts=Intl.Segmenter?[...new Intl.Segmenter('bn',{granularity:'grapheme'}).segment(w)].map(x=>x.segment):[...w];let got='';c.info.textContent='অক্ষরগুলো সাজিয়ে শব্দ বানাও';shuffle(parts).forEach(ch=>{const b=el('button',ch,()=>{b.disabled=true;got+=ch;c.info.textContent=got;if(got.length===w.length){if(got===w)c.win();else c.retry('শব্দটা ছিল: '+w)}});c.box.append(b)})}]});
+list();
+// guide book
+document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;600&display=swap'}));
+const P=[
+['cover'],
+['🌟 এই অ্যাপ কী?',['কী','Rihlatul Falah 27 (Mission 80) হলো 2027 সালের পড়া, নামাজ, অভ্যাস আর শৃঙ্খলার এক জায়গার সঙ্গী।'],['কেন','পড়ার আসল সময় চোখে দেখা যায় না বলে অনেক সময় হারিয়ে যায়। এই অ্যাপ সেটা হিসাব করে দেখায়।'],['কার জন্য','স্কুল, কলেজ, HSC আর admission-এর শিক্ষার্থী, আর যে কেউ নিয়মিত হতে চায়।']],
+['🤝 কীভাবে সাহায্য করবে',['সময়','কোথায় কতক্ষণ গেল: পড়া, class, mobile, ঘুম।'],['নিয়ম','To Do, target, routine আর exam countdown দিয়ে আগের কাজ আগে।'],['মন','ক্লান্ত বা হতাশ লাগলে Cat Clinic আর Game Zone।']],
+['🚀 শুরু করবে যেভাবে',['১','Account খুলে registration করো, email verify করো।'],['২','নাম আর Class দাও। Admin approve করলে ঢুকতে পারবে।'],['৩','☰ চেপে যেকোনো tab-এ যাও।']],
+['🏠 আজ: Dashboard',['Box','Self Study, Class / Mock Test, Mobile Scroll, Sleep। চাপলে শুরু, আবার চাপলে থামে।'],['মোট','Self, Class, To Do, Focus আর হাতে লেখা সময় Total Study Time-এ যোগ হয়।'],['রাত ১২টা','নতুন দিনের হিসাব শুরু, আগেরটা সেভ থাকে।']],
+['✅ To Do ও Focus',['To Do','বিষয় আর মিনিট লিখে শুরু চাপো।'],['Focus','সময় বেছে শুরু করো, শেষে ৫ মিনিট break।']],
+['🕌 নামাজ ও Planner',['নামাজ','পাঁচ ওয়াক্ত tick দাও।'],['Planner','Countdown, target, অভ্যাস, weekly exam routine।'],['Progress','Progress আর Calendar-এ অগ্রগতি দেখো।']],
+['🐱 Cat Clinic ও Games',['Mr. Aadro','সমস্যা লেখো বা বেছে নাও, ধাপে ধাপে session পাবে। সে mentor, ডাক্তার নয়।'],['Games','১২টা game, প্রতিটায় level বাড়ে।']],
+['🆕 Version 14',['নতুন','নতুন Guide বই, ৮টা নতুন game, Cat Clinic।']],
+['🗂️ আগের Version',['13','নতুন dashboard আর Total Study Time।'],['12','Side menu, Game Zone, পাতা উল্টানো Guide।'],['11','Countdown, Focus, target, অভ্যাস।'],['10','Registration-এ Class।'],['9','নোটিশ, রেটিং, মতামত।']]];
+const gd=view('guide'),bk=el('div',null,null,'book'),page=el('div',null,null,'page'),nav=el('div',null,null,'xr');let n=0,x0=0,pa;
+const paper=()=>{try{pa=pa||new AudioContext();pa.resume();const len=.42,b=pa.createBuffer(1,pa.sampleRate*len,pa.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++){const t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*t),2)*(Math.random()<.02?1:.35)}const s=pa.createBufferSource(),f=pa.createBiquadFilter();s.buffer=b;f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(1200,pa.currentTime);f.frequency.exponentialRampToValueAtTime(5200,pa.currentTime+len);s.connect(f).connect(pa.destination);s.start()}catch(e){}};
+const show=d=>{const [h,...rows]=P[n];page.className='page'+(h==='cover'?' cover':'');
+ if(h==='cover')page.replaceChildren(el('div','۞',null,'seal'),el('p','رِحْلَةُ الْفَلَاح'),el('h1','Rihlatul Falah 27'),el('p','সাফল্যের যাত্রার গাইড বই'),el('small','Mission 80 · HSC 2027'));
+ else page.replaceChildren(el('h2',h),...rows.map(([a,b],i)=>{const c=el('div',null,null,'cbox c'+i%4);c.append(el('b',a),el('span',b));return c}),el('small',`পাতা ${n}/${P.length-1}`));
+ if(d){void page.offsetWidth;page.classList.add(d<0?'back':'turn')}};
+const flip=d=>{n=(n+d+P.length)%P.length;paper();show(d)};
+page.ontouchstart=e=>x0=e.touches[0].clientX;page.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)flip(d<0?1:-1)};
+nav.append(el('button','◀ আগের পাতা',()=>flip(-1),'btn btn-soft'),el('button','পরের পাতা ▶',()=>flip(1),'btn btn-primary'));bk.append(page,el('div',null,null,'rings'));gd.append(bk,nav);show(0);
+// drawer
+const T=[['today','🏠','আজ'],['plan','🗒️','Planner'],['progress','📊','Progress'],['calendar','🗓️','Calendar'],['relax','🌿','Relax'],['games','🎮','Games'],['awards','🏆','Achievements'],['guide','📖','Guide বই'],['rules','📜','Mission Rules'],['account','👤','Account']];
+const dr=el('div',null,null,'drawer'),sh=el('div',null,()=>open_(false),'shade'),title=el('b','🏠 আজ'),bar=el('div',null,null,'topbar');
+const open_=o=>{dr.classList.toggle('on',o);sh.classList.toggle('on',o)};
+bar.append(el('button','☰',()=>open_(true)),title);
+for(const [id,i,name] of T){const b=el('button',null,()=>{open_(false);if(id==='account')return $('accountBtn').click();clearInterval(rx);stopNoise();const old=q(`.nav [data-view="${id}"]`);if(old)old.click();document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+id));dr.querySelectorAll('button').forEach(z=>z.classList.toggle('active',z===b));title.textContent=i+' '+name;scrollTo(0,0)});b.append(el('span',i,null,'ic i-'+id),name);dr.append(b)}
+q('.shell').prepend(bar);q('.shell').append(sh,dr);
+})();
+</script>
+<style>.nav,.mobile-bottom,#g-bookBtn{display:none!important}.topbar{position:sticky;top:0;z-index:12;display:flex;gap:12px;align-items:center;padding:8px 0;background:var(--paper)}.topbar button{font-size:22px;border:0;border-radius:12px;padding:6px 13px;background:var(--purple);color:#fff}.shade{position:fixed;inset:0;background:#0006;z-index:30;display:none}.shade.on{display:block}.drawer{position:fixed;top:0;bottom:0;left:0;width:250px;overflow:auto;background:#fff;z-index:31;padding:16px 10px;transform:translateX(-105%);transition:.25s}.drawer.on{transform:none}.drawer button{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;padding:8px;border-radius:12px;font-weight:800;color:var(--ink)}.drawer button.active{background:#f0ecfb}.ic{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;font-size:19px;background:#ece7ff}.i-today,.i-games{background:#ffe3ec}.i-plan,.i-awards{background:#fff0cf}.i-progress,.i-guide{background:#dcefff}.i-relax,.i-calendar{background:#dcf6e8}.focusin{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.gbtn{display:block;width:100%;margin:8px 0;padding:14px;border:0;border-radius:14px;color:#fff;font-weight:800;text-align:left;background:#6d3db2}.g-math{background:#2762cf}.g-seq{background:#0e827c}.g-odd{background:#ce591b}.gbox{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.gbox button{min-height:52px;font-size:20px;border:0;border-radius:11px;background:#eee9fb}.gbox button.btn{grid-column:1/-1;background:var(--purple);font-size:14px}.page{--h:260;min-height:340px;border-radius:8px 22px 22px 8px;border-left:10px solid hsl(var(--h) 55% 45%);background:linear-gradient(135deg,hsl(var(--h) 90% 96%),#fff);color:#20213b;padding:28px 22px;box-shadow:var(--shadow);text-align:center;line-height:1.8;transform-origin:left center}.page h2{color:hsl(var(--h) 60% 35%)}.pi{font-size:52px}.turn{animation:turn .6s}.back{animation:turn .6s reverse}@keyframes turn{from{transform:perspective(900px) rotateY(-80deg);opacity:.2}}</style>
+<script>
+(()=>{
+const A={self:['📗','Self Study','#1f9d63'],cls:['🧑‍🏫','Class / Mock Test','#2762cf'],mobile:['📱','Mobile Scroll','#d9622b'],sleep:['🌙','Sleep','#5b4bb7']},N={...A,todo:['✅','To Do'],focus:['🎯','Focus']};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const hms=ms=>{const s=Math.floor(ms/1000),p=n=>String(n).padStart(2,'0');return `${Math.floor(s/3600)}:${p(Math.floor(s/60)%60)}:${p(s%60)}`};
+const box=el('div','card dash'),now=el('div','dnow'),nm=el('p'),big=el('strong'),tot=el('div','dtot'),grid=el('div','dgrid'),hist=el('div'),tiles={};
+now.append(big,nm);
+for(const [k,[i,n,c]] of Object.entries(A)){const b=el('button'),t=el('small');b.style.setProperty('--c',c);b.append(el('span',null,i),el('b',null,n),t);b.onclick=()=>{window.rf27Toggle(k);draw()};tiles[k]=[b,t];grid.append(b)}
+box.append(now,tot,grid,el('h3','card-title','আজকের History'),hist);
+document.getElementById('view-today').prepend(box);
+document.getElementById('timerValue').parentElement.style.display='none';
+let last='';
+function draw(){
+ const d=window.rf27Dash();
+ big.textContent=hms(d.cur?d.cur.ms:0);nm.textContent=d.cur?`${N[d.cur.k][0]} ${d.cur.label||N[d.cur.k][1]} চলছে`:'কিছু চলছে না। নিচের একটা box চাপো';now.classList.toggle('on',!!d.cur);
+ tot.textContent=`📚 Total Study Time আজ: ${hms(d.total)}`;
+ for(const k in tiles){tiles[k][1].textContent=hms(d.act[k]||0);tiles[k][0].classList.toggle('on',d.cur?.k===k)}
+ const sig=JSON.stringify(d.hist);if(sig!==last){last=sig;const t=v=>new Date(v).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});hist.replaceChildren(...d.hist.slice().reverse().map(h=>el('p','dh',`${N[h.k][0]} ${N[h.k][1]} · ${t(h.a)} – ${t(h.b)} · ${hms(h.b-h.a)}`)));if(!d.hist.length)hist.textContent='এখনো কিছু নেই।'}
+}
+setInterval(draw,1000);draw();
+})();
+</script>
+<style>.dash{margin-bottom:16px}.dnow{text-align:center;padding:18px;border-radius:18px;background:#f4f1fd;color:#35236f}.dnow.on{background:#35236f;color:#fff}.dnow strong{font-size:44px;font-variant-numeric:tabular-nums}.dnow p{margin:4px 0 0;font-size:13px}.dtot{margin:10px 0;padding:12px;border-radius:14px;background:#e4f6ec;color:#12603c;font-weight:800;text-align:center}.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dgrid button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 6px;border-radius:18px;border:2px solid var(--c);background:#fff;color:var(--c)}.dgrid button span{font-size:26px}.dgrid button.on{background:var(--c);color:#fff}.dh{font-size:12px;padding:8px 0;margin:0;border-bottom:1px solid var(--line)}</style>
+<script>
+(()=>{
+const el=(t,c,x,fn)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(fn)e.onclick=fn;return e};
+const cat=(fur,line,name,role)=>{const d=el('div','cat');d.innerHTML=`<svg viewBox="0 0 80 84" width="100%"><path d="M12 36 14 6 34 20Q40 19 46 20L66 6 68 36Q74 66 40 68Q6 66 12 36Z" fill="${fur}" stroke="${line}" stroke-width="2"/><circle cx="28" cy="40" r="4" fill="#222"/><circle cx="52" cy="40" r="4" fill="#222"/><path d="M36 49h8l-4 5zM40 54q-4 6-9 2M40 54q4 6 9 2M4 46l18 4M4 56l18-2M76 46l-18 4M76 56l-18-2" stroke="${line}" stroke-width="2" fill="none"/><path d="M18 84q2-18 22-18t22 18z" fill="#fff" stroke="#9bb" /><path d="M37 72h6v3h3v5h-3v3h-6v-3h-3v-5h3z" fill="#e44"/></svg>`;d.append(el('b',null,name),el('small',null,role));return d};
+const S={
+tired:['লম্বা সময় পড়ে ক্লান্তি স্বাভাবিক। ৪টা ছোট session করি।',[['💧 Ms.Aayda','উঠে দাঁড়াও, এক গ্লাস পানি খাও।',60],['👀 Ms.Aadya','Screen থেকে চোখ সরিয়ে দূরে তাকাও, পলক ফেলো।',40],['🤸 Ms.Aayda','ঘাড়, কাঁধ, কবজি আস্তে ঘোরাও, একটু হাঁটো।',180],['🌬️ Mr. Aadro','চোখ বন্ধ করো। ৪ গুনে শ্বাস নাও, ৬ গুনে ছাড়ো।',120]],'আজ অনেক পড়া হয়ে থাকলে থামাও ঠিক সিদ্ধান্ত। খাবার খাও, ঘুমাও।'],
+frus:['হতাশ লাগা মানে তুমি হেরে গেছ, তা নয়। তুমি চেষ্টা করছ বলেই কষ্টটা লাগছে।',[['🌬️ Ms.Aadya','৪ গুনে শ্বাস নাও, ৪ ধরো, ৬ গুনে ছাড়ো।',90],['📝 Ms.Aayda','যা মাথায় ঘুরছে কাগজে লিখে ফেলো।',180],['✂️ Mr. Aadro','লেখা থেকে একটা জিনিস বাছো যেটা তোমার হাতে আছে।',60],['🚶 Mr. Aadro','সেটার সবচেয়ে ছোট ধাপটা করো, যেমন এক পৃষ্ঠা।',300]],'ভরসার কাউকে বলো। একা বয়ে বেড়াতে হবে না।'],
+exam:['পরীক্ষার ভয় অনেকেরই হয়। ভয়কে plan-এ বদলাই।',[['🌬️ Ms.Aadya','ধীরে শ্বাস নাও আর ছাড়ো।',60],['📋 Ms.Aayda','অধ্যায়গুলো তিন ভাগ করো: পারি, আধা পারি, পারি না।',240],['🎯 Mr. Aadro','আধা পারি থেকে একটা নিয়ে ২৫ মিনিট Focus দাও।',30]],'রাতে ঘুম কমিও না, ঘুমে পড়া মনে থাকে।'],
+focus:['মনোযোগ না বসলে শুরুটা ছোট করি।',[['📵 Ms.Aayda','Mobile অন্য ঘরে রাখো।',45],['🧹 Ms.Aadya','টেবিলে শুধু এই পড়ার জিনিস রাখো।',90],['⏱️ Mr. Aadro','মাত্র ১০ মিনিট পড়বে, এই ঠিক করে শুরু করো।',600]],'১০ মিনিট হলে চাইলে আরও ১৫ মিনিট।'],
+sleep:['ঘুমের সমস্যা হলে শরীরকে শান্ত সংকেত দিই।',[['📵 Ms.Aayda','Screen বন্ধ করো, আলো কমাও।',60],['📝 Ms.Aadya','কালকের ৩টা কাজ লিখে রাখো।',120],['🌙 Mr. Aadro','শুয়ে পা থেকে মাথা পর্যন্ত পেশি ঢিলা করো।',240]],'প্রতিদিন একই সময়ে ঘুমাও। অনেক দিন ঘুম না হলে ডাক্তার দেখাও।'],
+head:['মাথা বা চোখ ব্যথায় আগে বিশ্রাম। আমি ডাক্তার নই।',[['💧 Ms.Aayda','পানি খাও, না খেয়ে থাকলে কিছু খাও।',120],['👀 Ms.Aadya','আলো কমিয়ে চোখ বন্ধ রাখো।',300]],'ব্যথা তীব্র, হঠাৎ, বারবার, বা জ্বর/ঝাপসা দেখা থাকলে বড়দের জানাও আর ডাক্তার দেখাও।'],
+angry:['রাগ হলে আগে থামা, পরে কথা।',[['🚶 Ms.Aayda','জায়গা ছেড়ে একটু হাঁটো।',180],['🌬️ Ms.Aadya','নিঃশ্বাস ছাড়াটা লম্বা করো।',90],['🗣️ Mr. Aadro','কী কষ্ট দিল সেটা এক বাক্যে লেখো।',60]],'মাথা ঠান্ডা হলে শান্তভাবে বলো।']};
+const M=[['head',/মাথা|চোখ|ব্যথা|matha|chokh|batha|head|pain/i],['exam',/পরীক্ষা|ভয়|টেনশন|exam|porikkha|voy|tension|stress|anxi/i],['sleep',/ঘুম আস|ঘুম হ|ghum|sleep|insomnia/i],['angry',/রাগ|rag |raag|angry/i],['frus',/হতাশ|ফ্রাস|মন খারাপ|কষ্ট|একা|পারছি না|frust|hotash|sad|mon kharap|koshto|parchi na|lonely/i],['focus',/মন বস|মনোযোগ|অলস|focus|mon bos|alsami|lazy|porte iccha/i],['tired',/ক্লান্ত|হাঁপ|tired|klanto|hapiy|hapai|ghonta|ঘণ্টা|ঘন্টা/i]];
+const danger=/আত্মহত্যা|মরে যে|মরতে|বাঁচতে (চাই|ইচ্ছে?) ?(না|করে না)|নিজেকে (শেষ|আঘাত|কাট)|suicide|kill myself|self.?harm|mor(e|te) (jete|chai|iccha)|more jai|bachte (chai|icche|iccha) ?(na|kore na)|atmohotta|nijeke (ses|shesh)|want to die/i;
+const wrap=el('div','card clinic'),room=el('div','room'),chat=el('div','chat'),stage=el('div'),inp=el('input'),chips=el('div','xr'),xp=el('p','mini-note');
+room.append(cat('#fff','#789','Ms.Aayda','Assistant'),cat('#e8892b','#7a3d0a','Mr. Aadro','Mentor'),cat('#fff','#789','Ms.Aadya','Assistant'));
+let pts=+localStorage.getItem('rf27-fish')||0,tm;const score=()=>xp.textContent=`🐟 তোমার মাছ (session পুরস্কার): ${pts}`;score();
+const say=(t,me)=>{chat.append(el('p',me?'me':'doc',t));chat.scrollTop=chat.scrollHeight};
+function session(k){const [intro,steps,end]=S[k];say(intro);let i=0;
+ const step=()=>{clearInterval(tm);if(i>=steps.length){pts++;localStorage.setItem('rf27-fish',pts);score();say(end);return stage.replaceChildren(el('p','doc','🎉 Session শেষ! ১টা 🐟 পেলে।'))}
+  const [who,text,sec]=steps[i];let left=sec;const t=el('strong'),draw=()=>t.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;draw();
+  stage.replaceChildren(el('b',null,`Session ${i+1}/${steps.length} · ${who}`),el('p',null,text),t,el('button','btn btn-primary',' পরের ধাপ ▶',()=>{i++;step()}),el('button','btn btn-ghost','বন্ধ',()=>{clearInterval(tm);stage.replaceChildren()}));
+  tm=setInterval(()=>{if(left>0){left--;draw()}},1000)};step()}
+function send(){const t=inp.value.trim();if(!t)return;say(t,true);inp.value='';
+ if(danger.test(t)){clearInterval(tm);stage.replaceChildren();say('তুমি বলেছ, এটা খুব জরুরি আর আমি চাই তুমি নিরাপদ থাকো। এখনই কাছের একজন বড় মানুষকে বলো আর একা থেকো না। বিপদ মনে হলে 999-এ call করো। মন খুলে কথা বলতে কান পেতে রই: 09612-119911');return}
+ const m=M.find(([,r])=>r.test(t));if(m)session(m[0]);else say('আমি ঠিক বুঝতে পারিনি, আর আন্দাজে ভুল কিছু বলতে চাই না। নিচের যেটা তোমার সাথে মেলে সেটা চাপো।')}
+for(const [k,n] of [['tired','😮‍💨 ক্লান্ত'],['frus','😞 হতাশ'],['exam','📚 Exam ভয়'],['focus','🌀 মন বসে না'],['sleep','🌙 ঘুম'],['head','🤕 মাথা/চোখ'],['angry','😤 রাগ']])chips.append(el('button','btn btn-soft',n,()=>{say(n,true);session(k)}));
+inp.placeholder='তোমার সমস্যা লেখো…';inp.onkeydown=e=>{if(e.key==='Enter')send()};const r=el('div','xr');r.append(inp,el('button','btn btn-primary','বলো',send));
+wrap.append(el('h3','card-title','🏥 Aadro Cat Clinic'),el('p','mini-note','Mentor, ডাক্তার নয়। তোমার লেখার শব্দ মিলিয়ে তৈরি session দেখায়; আসল AI নয়।'),room,xp,chat,chips,r,stage);
+document.getElementById('view-relax').prepend(wrap);say('মিয়াও! আমি Mr. Aadro। আজ কেমন লাগছে?');
+})();
+</script>
+<style>.room{display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:end;gap:6px;padding:14px 8px;border-radius:18px;background:linear-gradient(#d9f3f0 70%,#c99a6b 70%);color:#20213b;text-align:center}.cat{display:flex;flex-direction:column;font-size:11px}.cat svg{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}.chat{max-height:240px;overflow:auto;margin:10px 0}.chat p,p.doc{padding:9px 12px;border-radius:14px;margin:6px 0;font-size:13px;background:#fff1df;color:#4a2b08}.chat p.me{margin-left:40px;background:#e8e4fb;color:#27195c}.clinic strong{display:block;font-size:30px;margin:8px 0}
+.book{position:relative;padding-left:22px;font-family:'Hind Siliguri',sans-serif}.rings{position:absolute;left:4px;top:18px;bottom:18px;width:34px;background:repeating-linear-gradient(transparent 0 16px,#8d8f99 16px,#f4f4f8 20px,#6d6f79 24px,transparent 24px 34px);border-radius:12px}.page{padding:22px 16px 16px 30px!important;min-height:440px!important;border-left:0!important;background:repeating-linear-gradient(#fffdf6 0 29px,#e8eefb 29px 30px)!important}.page h1,.page h2{font-family:'Baloo Da 2',sans-serif;line-height:1.3}.page h1{font-size:32px;color:#ffe29a}.page.cover{display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(circle at 80% 10%,#b0306f,transparent 55%),linear-gradient(150deg,#1d1450,#4a2085)!important;color:#fff;box-shadow:inset 0 0 0 10px #4a2085,inset 0 0 0 13px #e5bd5a}.seal{font-size:70px;color:#e5bd5a}.cbox{text-align:left;padding:10px 14px;margin:10px 0;border-radius:14px;border-left:6px solid}.cbox b{display:block;font-family:'Baloo Da 2',sans-serif}.c0{background:#ffe8ee;border-color:#e0436e}.c1{background:#e3f1ff;border-color:#2762cf}.c2{background:#e3f8ea;border-color:#1f9d63}.c3{background:#fff2d5;border-color:#d99413}</style>
+<div id="gate">
+<main>
+<div class="g-brand"><div class="g-mark">RF27</div><div>RIHLATUL FALAH</div></div>
+<p id="g-msg"></p>
+
+<section class="card" id="g-auth" hidden>
+  <button id="g-google">Continue with Google</button>
+  <p><small>or use email</small></p>
+  <input id="g-email" type="email" placeholder="Email" autocomplete="email">
+  <input id="g-pass" type="password" placeholder="Password (at least 6 characters)">
+  <button id="g-login">Log in</button>
+  <button id="g-signup" class="alt">Create account</button>
+  <button id="g-reset" class="alt">Forgot password?</button>
+</section>
+
+<section class="card" id="g-verify" hidden>
+  <p>We sent a verification link to your email (check Spam too). Open it, then come back here.</p>
+  <button id="g-verified">I have verified</button>
+  <button id="g-resend" class="alt">Resend link</button>
+</section>
+
+<section class="card" id="g-profile" hidden>
+  <input id="g-name" placeholder="Full name" maxlength="60">
+  <select id="g-class" required aria-label="Class" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd;background:#fff;color:#222;font:inherit"><option value="">Class বেছে নাও (বাধ্যতামূলক)</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>SSC পরীক্ষার্থী</option><option>Class 11</option><option>Class 12</option><option>HSC পরীক্ষার্থী</option><option>Admission</option><option>University</option><option>Other</option></select>
+  <input id="g-college" placeholder="College" maxlength="100">
+  <input id="g-phone" type="tel" placeholder="Phone (optional)" maxlength="20">
+  <p><small>The admin can see your name, college, phone, email, registration time, last visit and how long the app was open and your daily study time.</small></p>
+  <button id="g-send">I agree, send request</button>
+</section>
+
+<section class="card" id="g-wait" hidden><p id="g-waitText"></p><button id="g-check">Check again</button></section>
+
+<section id="g-user" hidden>
+  <div class="card"><b>✅ Access approved</b><p id="g-hello"></p><small>Your daily study time is shared with the admin.</small></div>
+  <div class="card">
+    <small>ADMIN</small>
+    <h3>Tamimul Islam Adrib</h3>
+    <p>Bhola Govt College</p>
+    <p>I'm a curious, independent-minded person with a slightly chaotic personality. I enjoy exploring new ideas, thinking differently and doing things in my own way.</p>
+    <p>I can be a little unpredictable, sometimes lazy but I value honesty, freedom and genuine connections.</p>
+  </div>
+</section>
+
+<section id="g-community" hidden>
+  <div class="card"><div id="g-public" class="stats"></div></div>
+  <div class="card"><b>রেটিং দাও</b><label>সন্তুষ্টি: <strong id="g-scoreText">80</strong>/100<input id="g-score" type="range" min="0" max="100" value="80"></label><button id="g-rate">রেটিং জমা দাও</button></div>
+  <div class="card"><b>মতামত পাঠাও</b><select id="g-type" aria-label="ধরন"><option value="bug">সমস্যা / Bug</option><option value="suggestion">পরামর্শ</option><option value="feature">নতুন ফিচার</option><option value="other">অন্যান্য</option></select><textarea id="g-feedback" rows="4" maxlength="1000" placeholder="তোমার কথা লেখো" aria-label="মতামত"></textarea><button id="g-sendFb">পাঠাও</button></div>
+</section>
+
+<button id="g-bookBtn" class="alt" hidden>📖 গাইড বই</button>
+<section class="card" id="g-book" hidden><b>গাইড বই · Version 14</b><details><summary>অ্যাকাউন্ট খোলা</summary><p>Google বা ইমেইল দিয়ে লগইন করো। ইমেইল দিলে ভেরিফাই লিংকে চাপ দাও। এরপর নাম-কলেজ দিয়ে রিকোয়েস্ট পাঠাও। অ্যাডমিন অ্যাপ্রুভ করলে অ্যাপ খুলবে।</p></details><details><summary>আজকের পড়া (Today)</summary><p>Start session চাপলে টাইমার চলবে। শেষে Finish &amp; save চাপো। অফলাইনে পড়লে Manual hours-এ লিখে Save time চাপো।</p></details><details><summary>To Do List</summary><p>কাজের নাম আর মিনিট লিখে যোগ করো। শুরু চাপলে সময় গুনবে, শেষ হলে টিক দাও।</p></details><details><summary>নামাজ ও ডিসিপ্লিন</summary><p>যে ওয়াক্ত পড়েছো সেটায় চাপ দাও। নিয়ম ভাঙলে Record a break চাপো। ভুল হলে Undo করা যায়।</p></details><details><summary>ঘাটতি ও পেনাল্টি</summary><p>টার্গেটের চেয়ে কম পড়লে ঘাটতি জমে। বেশি পড়লে কমে। দিনে সর্বোচ্চ ৩টা পেনাল্টি। ব্যথা লাগলে ব্যায়াম থামাও।</p></details><details><summary>Progress ও Calendar</summary><p>Progress-এ সপ্তাহ ও মাসের হিসাব দেখবে। Calendar-এ যেকোনো তারিখে চাপ দিলে সেদিনের হিসাব দেখা যাবে।</p></details><details><summary>নিজের নিয়ম (Rules)</summary><p>নিয়ম লিখে যোগ করো। লেখা দেখে বক্স বাছাই হবে, চাইলে নিজেও বাছতে পারো।</p></details><details><summary>টার্গেট বদলানো</summary><p>ACCOUNT বাটন, তারপর My profile &amp; goals।</p></details><details><summary>নোটিশ, রেটিং ও মতামত</summary><p>অ্যাডমিনের নোটিশ অ্যাপের উপরে দেখাবে। ACCOUNT থেকে ১০০-এর মধ্যে রেটিং দাও, আর সমস্যা বা নতুন ফিচারের কথা লিখে পাঠাও।</p></details><details><summary>ব্যাকআপ ও প্রাইভেসি</summary><p>পড়ার লগ এই ফোনেই থাকে, তাই মাঝে মাঝে Rules ট্যাব থেকে Export করো। অ্যাডমিন দেখে: নাম, কলেজ, ফোন, ইমেইল, যোগ দেওয়ার সময়, শেষ ভিজিট, অ্যাপ ব্যবহারের সময়, দৈনিক পড়ার সময়, আর তোমার পাঠানো রেটিং-মতামত।</p></details><details><summary>নতুন কী (Version 14)</summary><p>নোটিশ, রেটিং, মতামত পাঠানো আর এই গাইড বই।</p></details></section>
+
+<section id="g-admin" hidden>
+  <div class="card"><b>📢 নোটিশ</b><textarea id="g-noticeText" rows="3" maxlength="500" placeholder="সবার জন্য নোটিশ লেখো" aria-label="নোটিশ"></textarea><button id="g-noticeSend">নোটিশ দাও</button><button id="g-noticeClear" class="alt">নোটিশ সরাও</button></div>
+  <div class="card"><b>⭐ রিভিউ ও মতামত</b><div id="g-score100"></div><div id="g-fbList"></div></div>
+  <div class="card"><b>Admin Panel</b><div id="g-count" class="stats"></div><button id="g-refresh" class="alt">Refresh</button><button id="g-test" class="alt"></button></div>
+  <div class="card"><b>🏆 আজকের স্টাডি লিডারবোর্ড</b><div id="g-board"></div></div>
+  <div class="card"><b>All users</b><div id="g-rows"></div></div>
+  <div id="g-list"></div>
+</section>
+
+<button id="g-mineBtn" class="alt" hidden>My profile &amp; goals</button>
+<section class="card" id="g-mine" hidden>
+  <div id="g-me" hidden>
+    <b>My profile</b>
+    <input id="g-myName" placeholder="Full name" maxlength="60">
+    <select id="g-myClass" required aria-label="Class" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd;background:#fff;color:#222;font:inherit"><option value="">Class বেছে নাও (বাধ্যতামূলক)</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>SSC পরীক্ষার্থী</option><option>Class 11</option><option>Class 12</option><option>HSC পরীক্ষার্থী</option><option>Admission</option><option>University</option><option>Other</option></select>
+    <input id="g-myCollege" placeholder="College" maxlength="100">
+    <input id="g-myPhone" type="tel" placeholder="Phone" maxlength="20">
+    <button id="g-saveMe">Save profile</button>
+  </div>
+  <p><b>My goals &amp; targets</b><br><small>Saved on this phone only.</small></p>
+  <label>Primary goal (max 24)<input id="g-primary" maxlength="24" placeholder="HSC 2027"></label>
+  <label>Ultimate goal (max 24)<input id="g-ultimate" maxlength="24" placeholder="University Admission"></label>
+  <label>Daily study hours (1-18)<input id="g-daily" type="number" min="1" max="18"></label>
+  <label>Weekly hours (1-126)<input id="g-weekly" type="number" min="1" max="126"></label>
+  <label>Monthly hours (1-558)<input id="g-monthly" type="number" min="1" max="558"></label>
+  <button id="g-saveGoals">Save goals</button>
+</section>
+<button id="g-logout" class="alt" hidden>Logout</button>
+<button id="g-close" class="alt" hidden>Back to tracker</button>
+</main>
+</div>
+<script type="module">
+const base='https://www.gstatic.com/firebasejs/13.5.0/';
+const $=id=>document.getElementById('g-'+id);
+const gate=document.getElementById('gate'),openBtn=document.getElementById('accountBtn');
+const lock=on=>{gate.hidden=!on;document.body.classList.toggle('locked',on);document.querySelectorAll('body>:not(#gate):not(script)').forEach(e=>e.inert=on)};
+const KEY='rf27-access';
+const remember=v=>{try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}dispatchEvent(new Event('rf27-user'))};
+let cached=null;try{cached=localStorage.getItem(KEY)}catch(e){}
+let allowed=false;
+const unlock=who=>{allowed=true;remember(who);openBtn.hidden=false;document.getElementById('g-close').hidden=false};
+const deny=()=>{allowed=false;remember(null);openBtn.hidden=true;document.getElementById('g-close').hidden=true;lock(true)};
+// previously approved people can use the tracker offline
+if(cached){unlock(cached);lock(false)}else lock(true);
+openBtn.onclick=()=>lock(true);
+document.getElementById('g-close').onclick=()=>{if(allowed)lock(false)};
+const say=t=>$('msg').textContent=t;
+try{
+const {initializeApp}=await import(base+'firebase-app.js');
+const A=await import(base+'firebase-auth.js');
+const D=await import(base+'firebase-firestore.js');
+const app=initializeApp({apiKey:"AIzaSyBZlsczCWBGDDi9GhlVd7nOnQMFAGryVX4",authDomain:"rihlatul-falah-27.firebaseapp.com",projectId:"rihlatul-falah-27",storageBucket:"rihlatul-falah-27.firebasestorage.app",messagingSenderId:"102328165151",appId:"1:102328165151:web:13b3c8b129967b6d41862a"});
+const auth=A.getAuth(app),db=D.getFirestore(app);
+let timer=null;
+
+function show(id){
+  for(const s of ['auth','verify','profile','wait','user','admin'])$(s).hidden=s!==id;
+  $('community').hidden=id!=='user';$('bookBtn').hidden=!(id==='user'||id==='admin');$('book').hidden=true;
+  $('logout').hidden=!auth.currentUser;
+  $('mineBtn').hidden=!(id==='user'||id==='admin');$('mine').hidden=true;
+  $('me').hidden=id!=='user';
+}
+const run=fn=>async()=>{say('');try{await fn()}catch(e){say('Error: '+(e.code||e.message));gate.scrollTo({top:0,behavior:'smooth'})}};
+const when=t=>t?t.toDate().toLocaleString('en-GB',{timeZone:'Asia/Dhaka'}):'-';
+const dur=s=>Math.floor(s/3600)+'h '+Math.floor(s/60)%60+'m';
+
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+async function loadList(){
+  const snap=await D.getDocsFromServer(D.collection(db,'users'));
+  const isOn=u=>u.status==='approved'&&u.lastSeen&&Date.now()-u.lastSeen.toMillis()<130000;
+  const docs=[...snap.docs].sort((x,y)=>(x.data().createdAt?.toMillis()||0)-(y.data().createdAt?.toMillis()||0));
+  $('list').textContent='';$('rows').textContent='';$('count').textContent='';
+  for(const [label,n] of [['Total',docs.length],['Online',docs.filter(d=>isOn(d.data())).length],['Pending',docs.filter(d=>d.data().status==='pending').length]]){
+    const box=el('div');box.append(el('strong','',n),label);$('count').append(box);
+  }
+  const mine=window.rf27Study();
+  const board=docs.map(d=>d.data()).filter(u=>u.status==='approved').map(u=>({name:u.name,min:u.studyDay===mine.day?Number(u.studyMin)||0:0}));
+  board.push({name:'You (Admin)',min:mine.min});board.sort((a,b)=>b.min-a.min);
+  $('board').textContent='';
+  board.forEach((p,i)=>{const r=el('div','row');r.style.cssText='display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #eee';const n=el('span','',p.name);n.style.flex='1';r.append(el('b','',i+1),n,el('strong','',dur(p.min*60)));$('board').append(r)});
+  docs.forEach((d,i)=>{
+    const u=d.data(),card=el('div','card'),row=el('button','row');
+    row.append(el('i','',i+1),el('span','',u.name+(isOn(u)?' · online':'')),el('b','dot '+u.status));
+    row.onclick=()=>card.scrollIntoView({behavior:'smooth',block:'start'});$('rows').append(row);
+    const head=el('div','head'),who=el('div','who');
+    who.append(el('div','',(i+1)+'. '+u.name),el('div','',u.email));
+    head.append(el('div','avatar',(u.name||'?').trim().charAt(0).toUpperCase()),who);
+    const badge=el('div','badge');badge.append(el('span','dot '+u.status),u.status+(isOn(u)?' · online now':''));
+    const info=el('div','info');
+    for(const [k,v] of [['Class',u.class||'-'],['College',u.college||'-'],['Phone',u.phone||'-'],['Joined',when(u.createdAt)],['Last seen',when(u.lastSeen)],['Time used',dur(u.seconds||0)]])info.append(el('span','',k),el('span','',v));
+    const acts=el('div','acts');
+    for(const [label,status,cls] of [['Approve','approved',''],['Block','blocked','alt']]){
+      if(u.status===status)continue;
+      const btn=el('button',cls,label);
+      btn.onclick=run(async()=>{await D.updateDoc(d.ref,{status});await loadList()});acts.append(btn);
+    }
+    card.append(head,badge,info,acts);$('list').append(card);
+  });
+  await loadExtras(snap);
+}
+
+let unsubs=[];
+const bar=document.getElementById('noticeBar');
+const showNotice=t=>{bar.hidden=!t;bar.textContent=t?'📢 '+t:'';try{t?localStorage.setItem('rf27-notice',t):localStorage.removeItem('rf27-notice')}catch(e){}};
+if(cached)showNotice(localStorage.getItem('rf27-notice'));
+function showStats(v){
+  $('public').textContent='';
+  for(const [label,n] of [['মোট ইউজার',v?.users??'-'],['সন্তুষ্টি /100',v?.score??'-'],['রেটিং দিয়েছে',v?.ratings??'-']]){const box=el('div');box.append(el('strong','',n),label);$('public').append(box)}
+}
+const stopWatch=()=>{unsubs.forEach(f=>f());unsubs=[]};
+function watch(){
+  stopWatch();const warn=e=>console.warn('public',e.code);
+  unsubs=[D.onSnapshot(D.doc(db,'public','notice'),s=>showNotice(s.data()?.text||''),warn),
+    D.onSnapshot(D.doc(db,'public','stats'),s=>showStats(s.data()),warn)];
+}
+// kept apart from the user list, so missing rules never hide the admin panel
+async function loadExtras(users){
+  try{
+    const ok=new Set(users.docs.filter(d=>d.data().status==='approved').map(d=>d.id));
+    const rs=await D.getDocsFromServer(D.collection(db,'ratings'));
+    const scores=rs.docs.filter(d=>ok.has(d.id)).map(d=>d.data().score);
+    const score=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
+    await D.setDoc(D.doc(db,'public','stats'),{users:ok.size,score,ratings:scores.length});
+    $('score100').textContent=score===null?'এখনো কেউ রেটিং দেয়নি।':`সন্তুষ্টি ${score}/100 (${scores.length} জন)`;
+    const fb=await D.getDocsFromServer(D.collection(db,'feedback'));
+    $('fbList').textContent='';
+    const label={bug:'সমস্যা',suggestion:'পরামর্শ',feature:'নতুন ফিচার',other:'অন্যান্য'};
+    [...fb.docs].sort((a,b)=>(b.data().at?.toMillis()||0)-(a.data().at?.toMillis()||0)).forEach(d=>{
+      const f=d.data(),box=el('div','fb'),del=el('button','alt','মুছে ফেলো');
+      del.onclick=run(async()=>{if(!confirm('এই মতামতটি মুছবে?'))return;await D.deleteDoc(d.ref);await loadList()});
+      box.append(el('b','',(label[f.type]||f.type)+' · '+f.name),el('p','',f.text),el('small','',when(f.at)),del);$('fbList').append(box);
+    });
+    if(!fb.docs.length)$('fbList').append(el('p','','এখনো কোনো মতামত নেই।'));
+  }catch(e){say('রিভিউ লোড হয়নি। Firestore Rules Publish করা আছে কিনা দেখো। ('+(e.code||e.message)+')')}
+}
+
+async function route(){
+  clearInterval(timer);stopWatch();
+  const me=auth.currentUser;
+  if(!me){deny();showNotice('');return show('auth')}
+  if(!me.emailVerified){deny();return show('verify')}
+  try{await loadList();const first=cached!==me.uid;cached=me.uid;unlock(me.uid);show('admin');watch();if(first)lock(false);return}
+  catch(e){if(e.code!=='permission-denied')throw e}
+  const ref=D.doc(db,'users',me.uid),snap=await D.getDocFromServer(ref);
+  if(!snap.exists()){deny();return show('profile')}
+  const u=snap.data();
+  if(u.status!=='approved'){
+    $('waitText').textContent=u.status==='blocked'?'Your account has been blocked.':'Request sent. Please wait for admin approval.';
+    deny();return show('wait');
+  }
+  $('hello').textContent='Welcome, '+u.name;
+  showStats(null);watch();
+  D.getDoc(D.doc(db,'ratings',me.uid)).then(r=>{if(r.exists())$('score').value=$('scoreText').textContent=r.data().score}).catch(()=>{});
+  $('myName').value=u.name;$('myClass').value=u.class||'';$('myCollege').value=u.college;$('myPhone').value=u.phone;
+  const wasLocked=!allowed;unlock(me.uid);show('user');if(wasLocked)lock(false);
+  if(!u.class){lock(true);say('তোমার Class বেছে নিয়ে Save করো।')}
+  const ping=add=>D.updateDoc(ref,{lastSeen:D.serverTimestamp(),seconds:D.increment(add)}).catch(()=>{});
+  // separate write: if Firestore rules reject it, last seen and time used still update
+  const share=()=>{const t=window.rf27Study();return D.updateDoc(ref,{studyDay:t.day,studyMin:t.min}).catch(e=>console.warn('study sync',e.code))};
+  ping(0);share();
+  timer=setInterval(()=>{if(document.visibilityState==='visible'){ping(60);share()}},60000);
+}
+
+$('google').onclick=run(()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()));
+$('login').onclick=run(()=>A.signInWithEmailAndPassword(auth,$('email').value.trim(),$('pass').value));
+$('signup').onclick=run(async()=>{const c=await A.createUserWithEmailAndPassword(auth,$('email').value.trim(),$('pass').value);await A.sendEmailVerification(c.user)});
+$('reset').onclick=run(async()=>{await A.sendPasswordResetEmail(auth,$('email').value.trim());say('Check your email.')});
+$('resend').onclick=run(async()=>{await A.sendEmailVerification(auth.currentUser);say('Link sent.')});
+$('verified').onclick=run(async()=>{await A.reload(auth.currentUser);await auth.currentUser.getIdToken(true);if(!auth.currentUser.emailVerified)return say('Not verified yet.');await route()});
+$('send').onclick=run(async()=>{
+  const name=$('name').value.trim();if(!name)return say('Please enter your name.');
+  const cls=$('class').value;if(!cls)return say('তোমার Class বেছে নাও।');
+  await D.setDoc(D.doc(db,'users',auth.currentUser.uid),{name,class:cls,college:$('college').value.trim(),phone:$('phone').value.trim(),email:auth.currentUser.email,status:'pending',createdAt:D.serverTimestamp(),lastSeen:D.serverTimestamp(),seconds:0});
+  await route();
+});
+$('check').onclick=run(route);
+let CFG={};try{CFG=JSON.parse(localStorage.getItem('rf27-settings'))||{}}catch(e){}
+for(const [k,d] of [['primary',''],['ultimate',''],['daily',11],['weekly',80],['monthly',350]])$(k).value=CFG[k]??d;
+$('mineBtn').onclick=()=>{$('mine').hidden=!$('mine').hidden;if(!$('mine').hidden)$('mine').scrollIntoView({behavior:'smooth'})};
+$('saveGoals').onclick=run(async()=>{
+  const v={primary:$('primary').value.trim().slice(0,24),ultimate:$('ultimate').value.trim().slice(0,24)};
+  for(const [k,max] of [['daily',18],['weekly',126],['monthly',558]]){const n=Number($(k).value);if(!(n>=1&&n<=max))return say('Please enter valid hours.');v[k]=n}
+  localStorage.setItem('rf27-settings',JSON.stringify(v));location.reload();
+});
+$('saveMe').onclick=run(async()=>{
+  const name=$('myName').value.trim();if(!name)return say('Please enter your name.');
+  const cls=$('myClass').value;if(!cls)return say('তোমার Class বেছে নাও।');
+  await D.updateDoc(D.doc(db,'users',auth.currentUser.uid),{name,class:cls,college:$('myCollege').value.trim(),phone:$('myPhone').value.trim()});
+  await route();
+});
+const testing=localStorage.getItem('rf27-test')==='1';
+$('test').textContent=testing?'Turn test mode OFF':'Turn test mode ON (launch now)';
+$('test').onclick=()=>{testing?localStorage.removeItem('rf27-test'):localStorage.setItem('rf27-test','1');location.reload()};
+$('refresh').onclick=run(loadList);
+$('bookBtn').onclick=()=>{$('book').hidden=!$('book').hidden;if(!$('book').hidden)$('book').scrollIntoView({behavior:'smooth'})};
+$('score').oninput=()=>$('scoreText').textContent=$('score').value;
+$('rate').onclick=run(async()=>{await D.setDoc(D.doc(db,'ratings',auth.currentUser.uid),{score:Math.round(Number($('score').value)),at:D.serverTimestamp()});alert('ধন্যবাদ! রেটিং জমা হয়েছে।')});
+$('sendFb').onclick=run(async()=>{
+  const text=$('feedback').value.trim();if(!text)return alert('আগে কিছু লেখো।');
+  await D.addDoc(D.collection(db,'feedback'),{uid:auth.currentUser.uid,name:$('myName').value.slice(0,60),type:$('type').value,text:text.slice(0,1000),at:D.serverTimestamp()});
+  $('feedback').value='';alert('পাঠানো হয়েছে। ধন্যবাদ!');
+});
+const putNotice=async text=>{await D.setDoc(D.doc(db,'public','notice'),{text,at:D.serverTimestamp()});$('noticeText').value='';alert(text?'নোটিশ দেওয়া হয়েছে।':'নোটিশ সরানো হয়েছে।')};
+$('noticeSend').onclick=run(async()=>{const t=$('noticeText').value.trim();if(!t)return alert('নোটিশ লেখো।');await putNotice(t)});
+$('noticeClear').onclick=run(()=>putNotice(''));
+$('logout').onclick=run(async()=>{deny();cached=null;await A.signOut(auth)});
+setInterval(()=>{if(allowed&&!gate.hidden&&!$('admin').hidden&&document.visibilityState==='visible')loadList().catch(()=>{})},30000);
+addEventListener('online',()=>{if(auth.currentUser)run(route)()});
+A.onAuthStateChanged(auth,()=>run(route)());
+}catch(e){if(!allowed)say('Could not load. Turn on the internet and reopen.')}
+</script>
+</body>
+</html>
